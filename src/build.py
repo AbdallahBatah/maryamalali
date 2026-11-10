@@ -715,6 +715,7 @@ def head(L, page, A):
     og = OG_IMG[page]
     pre = f'\n<link rel="preload" as="image" href="{img("hero-tiger",A)}" fetchpriority="high">' if page=='index' else ''
     return f'''<title>{esc(title)}</title>
+<meta name="google-site-verification" content="7HgB_gmNNNafWjOsyUokJCXgjdEiCMhJ017e7nbNmRk">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -775,6 +776,7 @@ def admin_html():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Admin · macro by maryam</title>
+<meta name="google-site-verification" content="7HgB_gmNNNafWjOsyUokJCXgjdEiCMhJ017e7nbNmRk">
 <meta name="robots" content="noindex, nofollow">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" type="image/png" href="favicon.png">
