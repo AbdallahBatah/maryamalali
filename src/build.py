@@ -716,6 +716,13 @@ def head(L, page, A):
     pre = f'\n<link rel="preload" as="image" href="{img("hero-tiger",A)}" fetchpriority="high">' if page=='index' else ''
     return f'''<title>{esc(title)}</title>
 <meta name="google-site-verification" content="7HgB_gmNNNafWjOsyUokJCXgjdEiCMhJ017e7nbNmRk">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CQBGP1Z1RW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CQBGP1Z1RW');
+</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
