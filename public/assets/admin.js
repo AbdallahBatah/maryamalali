@@ -11,12 +11,12 @@ const todayIso=MBM.iso(new Date());
 const KINDS={macro_walk:'Macro walk',night_walk:'Night walk',kids_trip:"Children's trip",workshop:'Photography workshop',exhibition:'Exhibition'};
 const CATS={butterflies:'Butterflies & moths',bees:'Bees & wasps',spiders:'Spiders',other:'Other insects'};
 
-let trips=[], bookings=[], month=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+let trips=[], bookings=[], leads=[], month=new Date(new Date().getFullYear(),new Date().getMonth(),1);
 const view = { status:'all', trip:'upcoming', q:'' };
 
 /* ---------- toast + drawer ---------- */
 function toast(msg, bad){const t=$('#toast');t.textContent=msg;t.className='toast'+(bad?' bad':'');t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3200)}
-function openDrawer(html){const d=$('#drawer');$('#drawerBody').innerHTML=html;d.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{const f=d.querySelector('input,select,textarea,button:not(#drawerClose)');f&&f.focus()},50)}
+function openDrawer(html){const d=$('#drawer');d.querySelector('.drawer-in').classList.remove('wide');$('#drawerBody').innerHTML=html;d.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{const f=d.querySelector('input,select,textarea,button:not(#drawerClose)');f&&f.focus()},50)}
 function closeDrawer(){$('#drawer').hidden=true;document.body.style.overflow=''}
 $('#drawerClose').onclick=closeDrawer;
 $('#drawer').addEventListener('click',e=>{if(e.target.id==='drawer')closeDrawer()});
@@ -29,36 +29,57 @@ const errMsg = e => ({trip_has_bookings:'This trip has bookings. Hide it from th
 function armDelete(btn, run){btn.addEventListener('click',async()=>{if(btn.dataset.armed){btn.disabled=true;try{await run()}catch(e){toast(errMsg(e),1);btn.disabled=false}return}
   btn.dataset.armed='1';const o=btn.textContent;btn.textContent='Click again to delete';btn.classList.add('armed');setTimeout(()=>{delete btn.dataset.armed;btn.textContent=o;btn.classList.remove('armed')},4000)})}
 
+window.ADM = {esc, toast, openDrawer, closeDrawer, armDelete, errMsg:(e)=>errMsg(e), fmtWhen};
+
 const seatsTaken = id => bookings.filter(b=>b.trip_id===id&&b.status!=='cancelled').reduce((s,b)=>s+b.adults+b.children,0);
 const tripOf = id => trips.find(t=>t.id===id);
 const tripLabel = t => t ? `${t.title_en} · ${fmtDate(t.trip_date,{day:'numeric',month:'short'})} ${fmtTime(t.start_time)}` : 'Deleted trip';
 
 /* ---------- routing ---------- */
-const VIEWS=['overview','calendar','bookings','payment','contact','faq','gallery'];
+const OPS = {overview:()=>renderOverview(), leads:()=>renderLeads(), bookings:()=>renderBookings(), calendar:()=>renderCalendar()};
 async function route(){
-  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'overview';
+  let v=location.hash.slice(1); const cmsViews=window.CMS?CMS.views:[];
+  if(!OPS[v]&&!cmsViews.includes(v)) v='overview';
   $$('.a-nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
-  ({overview:renderOverview,calendar:renderCalendar,bookings:renderBookings,payment:renderPayment,contact:renderContact,faq:renderFaq,gallery:renderGallery})[v]();
+  $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==(OPS[v]?v:'cms'));
+  $('.a-main').scrollTop=0; window.scrollTo(0,0);
+  if(OPS[v]) OPS[v](); else await CMS.render(v);
 }
-async function refresh(){ [trips, bookings] = await Promise.all([A.trips(), A.bookings()]); $('#pendingBadge').textContent = bookings.filter(b=>b.status==='pending').length || ''; }
+async function refresh(){
+  [trips, bookings, leads] = await Promise.all([A.trips(), A.bookings(), A.leads()]);
+  $('#pendingBadge').textContent = bookings.filter(b=>b.status==='pending').length || '';
+  $('#leadsBadge').textContent = leads.filter(l=>l.status==='new').length || '';
+}
 
 /* ---------- overview ---------- */
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+const channel=l=>{const a=l.attribution||{};if(a.utm_source)return a.utm_source+(a.utm_medium?' / '+a.utm_medium:'');if(a.gclid)return 'google / cpc';if(a.fbclid)return 'facebook / paid';if(a.referrer)return host(a.referrer)+' / referral';return 'direct';};
 function renderOverview(){
   const up=trips.filter(t=>t.trip_date>=todayIso), pending=bookings.filter(b=>b.status==='pending');
   const next=up.filter(t=>t.published).slice(0,5);
-  const people=bookings.filter(b=>b.status!=='cancelled'&&up.some(t=>t.id===b.trip_id)).reduce((s,b)=>s+b.adults+b.children,0);
+  const since7=Date.now()-7*864e5, since30=Date.now()-30*864e5;
+  const new7=leads.filter(l=>new Date(l.created_at)>=since7);
+  const monthKey=todayIso.slice(0,7);
+  const revenue=bookings.filter(b=>b.status==='confirmed'&&(tripOf(b.trip_id)||{}).trip_date?.slice(0,7)===monthKey).reduce((s,b)=>s+(+b.total_aed||0),0);
+  const unpub=window.CMS?CMS.pendingCount():0;
   $('#ovTiles').innerHTML=`
+    <a class="tile${leads.some(l=>l.status==='new')?' attn':''}" href="#leads" data-lstatus="new"><span>New leads · 7 days</span><b>${new7.length}</b><small>${leads.filter(l=>l.status==='new').length} waiting for a reply</small></a>
     <a class="tile${pending.length?' attn':''}" href="#bookings" data-status="pending"><span>Bookings to check</span><b>${pending.length}</b><small>Pending payment confirmation</small></a>
     <a class="tile" href="#calendar"><span>Upcoming trips</span><b>${up.length}</b><small>${up.filter(t=>!t.published).length} hidden from the website</small></a>
-    <div class="tile"><span>People booked</span><b>${people}</b><small>Across upcoming trips</small></div>`;
+    <div class="tile"><span>Confirmed this month</span><b>${money(revenue)}</b><small>AED from trips in ${new Intl.DateTimeFormat(LOC,{month:'long'}).format(new Date())}</small></div>
+    <a class="tile${unpub?' attn':''}" href="#publish"><span>Website changes</span><b>${unpub}</b><small>${unpub?'Saved, not published yet':'Everything is published'}</small></a>`;
+  const by={}; leads.filter(l=>new Date(l.created_at)>=since30).forEach(l=>{const c=channel(l);by[c]=(by[c]||0)+1});
+  const rowsC=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,8), max=Math.max(1,...rowsC.map(r=>r[1]));
+  $('#ovChannels').innerHTML = rowsC.length ? rowsC.map(([c,n])=>`<div class="hbar"><span>${esc(c)}</span><i><b style="width:${Math.round(n/max*100)}%"></b></i><em>${n}</em></div>`).join('')
+    : `<p class="empty">No leads in the last 30 days.</p>`;
   $('#ovTrips').innerHTML = next.length ? next.map(t=>{const taken=seatsTaken(t.id),pct=Math.min(100,Math.round(taken/t.capacity*100));
     return `<button type="button" class="ov-trip" data-edit="${t.id}"><span class="ov-date">${fmtDate(t.trip_date,{day:'numeric',month:'short'})}<small>${fmtTime(t.start_time)}</small></span>
       <span class="ov-main"><b>${esc(t.title_en)}</b><span class="bar"><i style="width:${pct}%"></i></span><small>${taken} / ${t.capacity} booked</small></span></button>`}).join('')
     : `<p class="empty">No upcoming published trips. <a href="#calendar">Add one in the calendar.</a></p>`;
-  $('#ovBookings').innerHTML = bookings.length ? bookingRows(bookings.slice(0,6)) : `<p class="empty">No bookings yet.</p>`;
+  $('#ovLeads').innerHTML = leads.length ? leadRows(leads.slice(0,6)) : `<p class="empty">No leads yet.</p>`;
 }
-document.addEventListener('click',e=>{const a=e.target.closest('[data-status]');if(a&&a.classList.contains('tile')){view.status=a.dataset.status}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-status]');if(a&&a.classList.contains('tile')){view.status=a.dataset.status}
+  const l=e.target.closest('[data-lstatus]');if(l){lv.status=l.dataset.lstatus;lv.range='all'}});
 
 /* ---------- calendar ---------- */
 function renderCalendar(){
@@ -200,14 +221,19 @@ $('#bkStatus').addEventListener('click',e=>{const b=e.target.closest('[data-s]')
 $('#bkSearch').addEventListener('input',e=>{view.q=e.target.value.trim();renderBookings()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-filter-trip]');if(a){view.trip=a.dataset.filterTrip;view.status='all';closeDrawer()}});
 document.addEventListener('click',e=>{const r=e.target.closest('[data-booking]');if(r)bookingDetail(bookings.find(b=>b.id===r.dataset.booking))});
-$('#bkExport').onclick=()=>{
-  const rows=[['Ref','Received','Trip','Trip date','Contact','Mobile','Email','Adults','Children','Participants','Allergies','Allergy details','Photo consent','Total AED','Status','Note']];
-  filtered().forEach(b=>{const t=tripOf(b.trip_id);rows.push([b.ref,b.created_at,t?t.title_en:'',t?t.trip_date:'',b.contact_name,b.mobile,b.email,b.adults,b.children,
+function bookingExport(fmt){
+  const H=['Ref','Received','Trip','Trip date','Contact','Mobile','Email','Adults','Children','Participants','Allergies','Allergy details','Photo consent','Total AED','Status','Campaign','Note'];
+  exportRows('bookings',H,filtered().map(b=>{const t=tripOf(b.trip_id);return [b.ref,b.created_at,t?t.title_en:'',t?t.trip_date:'',b.contact_name,b.mobile,b.email,b.adults,b.children,
     (b.participants||[]).map(p=>p.type==='child'?`${p.name} (child, ${p.age}, parent ${p.parent_mobile})`:`${p.name} (adult)`).join('; '),
-    b.allergies?'Yes':'No',b.allergy_details||'',b.photo_consent?'Yes':'No',b.total_aed,b.status,b.admin_note||''])});
-  const csv='﻿'+rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='bookings-'+todayIso+'.csv';document.body.appendChild(a);a.click();a.remove();
-};
+    b.allergies?'Yes':'No',b.allergy_details||'',b.photo_consent?'Yes':'No',+b.total_aed,b.status,channel(b),b.admin_note||'']}),fmt);
+}
+function rosterExport(fmt){
+  const H=['Trip','Trip date','Start','Booking ref','Status','Participant','Type','Age','Parent mobile','Booked by','Mobile','Allergies','Photo consent'];
+  const rows=[];filtered().filter(b=>b.status!=='cancelled').forEach(b=>{const t=tripOf(b.trip_id)||{};(b.participants||[]).forEach(p=>rows.push([t.title_en||'',t.trip_date||'',fmtTime(t.start_time),b.ref,b.status,p.name,p.type==='child'?'Child':'Adult',p.type==='child'?p.age:'',p.type==='child'?p.parent_mobile:'',b.contact_name,b.mobile,b.allergies?(b.allergy_details||'Yes'):'No',b.photo_consent?'Yes':'No']))});
+  exportRows('participants',H,rows,fmt);
+}
+$('#bkExport').addEventListener('click',e=>{const b=e.target.closest('[data-fmt]');if(b)bookingExport(b.dataset.fmt)});
+$('#bkRosterExport').addEventListener('click',e=>{const b=e.target.closest('[data-fmt]');if(b)rosterExport(b.dataset.fmt)});
 
 async function bookingDetail(b){
   const t=tripOf(b.trip_id), wa=b.mobile.replace(/[^\d]/g,'');
@@ -243,99 +269,105 @@ async function bookingDetail(b){
   }catch(x){$('#receipt').innerHTML='<p class="err">Could not load the receipt.</p>'}
 }
 
-/* ---------- payment + contact ---------- */
-async function settingsForm(sel, key, fields, extra){
-  const s=await MBM.settings(), v=s[key]||{};
-  $(sel).innerHTML = `<form class="aform narrow" id="f-${key}">${fields.map(([k,l,attrs])=>`<div class="field"${attrs&&attrs.includes('rtl')?' dir="rtl"':''}><label for="s-${key}-${k}">${l}</label>${
-    attrs&&attrs.includes('area')?`<textarea id="s-${key}-${k}" name="${k}" rows="3">${esc(v[k]||'')}</textarea>`:`<input id="s-${key}-${k}" name="${k}" value="${esc(v[k]||'')}">`}</div>`).join('')}
-    <div class="a-actions"><button class="btn solid" type="submit">Save</button></div></form>${extra||''}`;
-  $('#f-'+key).addEventListener('submit',async e=>{e.preventDefault();const o={};fields.forEach(([k])=>o[k]=e.target[k].value.trim());
-    try{await A.saveSetting(key,o);toast('Saved. The website shows the new details now.')}catch(x){toast(errMsg(x),1)}});
+/* ---------- exports: CSV opens in any spreadsheet app, .xlsx in Excel ---------- */
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+let xlsxLoading=null;
+function loadXLSX(){if(window.XLSX)return Promise.resolve(window.XLSX);if(!xlsxLoading)xlsxLoading=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>res(window.XLSX);s.onerror=()=>{xlsxLoading=null;rej(new Error('xlsx'))};document.head.appendChild(s)});return xlsxLoading}
+async function exportRows(name,H,rows,fmt){
+  if(!rows.length){toast('Nothing to export with these filters.',1);return}
+  if(fmt==='xlsx'){
+    try{const X=await loadXLSX(),ws=X.utils.aoa_to_sheet([H,...rows]);
+      ws['!cols']=H.map((h,i)=>({wch:Math.min(50,Math.max(String(h).length,...rows.slice(0,300).map(r=>String(r[i]??'').length))+2)}));
+      const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,name.slice(0,31));
+      download(new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`${name}-${todayIso}.xlsx`);
+      toast(`Exported ${rows.length} rows to Excel`);return}
+    catch(e){toast('Excel export could not load, so a CSV was exported instead.',1)}
+  }
+  const csv='﻿'+[H,...rows].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  download(new Blob([csv],{type:'text/csv;charset=utf-8'}),`${name}-${todayIso}.csv`);toast(`Exported ${rows.length} rows`);
 }
-function renderPayment(){
-  settingsForm('#payForm','bank',[['bank_name','Bank name'],['account_holder','Account holder'],['account_number','Account number'],['iban','IBAN'],['swift','SWIFT / BIC'],['currency','Currency']]);
-  settingsForm('#noteForm','booking_note',[['en','Message at the top of the booking form (English)',['area']],['ar','الرسالة أعلى نموذج الحجز (عربي)',['area','rtl']]]);
-}
-function renderContact(){
-  settingsForm('#contactForm','contact',[['email','Email'],['phone','Phone / WhatsApp (with country code)'],['instagram','Instagram username (without @)']]);
-}
+window.ADM.exportRows=exportRows;
 
-/* ---------- FAQ ---------- */
-async function renderFaq(){
-  const list=await A.list('faqs');
-  $('#faqList').innerHTML = list.length ? list.map((q,i)=>`<div class="frow"><div class="frow-main"><small>${esc(q.group_en)}</small><b>${esc(q.q_en)}</b><span dir="rtl">${esc(q.q_ar)}</span></div>
-    <div class="frow-act">${q.published?'':'<span class="pill">Hidden</span>'}<button type="button" class="ib" data-fmove="${q.id}" data-dir="-1" ${i===0?'disabled':''} aria-label="Move up">↑</button><button type="button" class="ib" data-fmove="${q.id}" data-dir="1" ${i===list.length-1?'disabled':''} aria-label="Move down">↓</button><button type="button" class="btn" data-fedit="${q.id}">Edit</button></div></div>`).join('')
-    : `<p class="empty">No questions yet. ${MBM.live?'Run seed.sql to load the questions from the website, or add one.':'Add a question to see how it works.'}</p>`;
-  $('#faqList').onclick=async e=>{
-    const ed=e.target.closest('[data-fedit]'); if(ed){faqForm(list.find(q=>q.id===ed.dataset.fedit), list);return}
-    const mv=e.target.closest('[data-fmove]'); if(mv){const i=list.findIndex(q=>q.id===mv.dataset.fmove),j=i+(+mv.dataset.dir);
-      [list[i].sort,list[j].sort]=[j,i];list.forEach((q,k)=>{if(k!==i&&k!==j)q.sort=k});
-      try{await Promise.all([A.save('faqs',{id:list[i].id,sort:list[i].sort}),A.save('faqs',{id:list[j].id,sort:list[j].sort})]);renderFaq()}catch(x){toast(errMsg(x),1)}}
-  };
+/* ---------- leads ---------- */
+const LSTATUS={new:'New',contacted:'Contacted',qualified:'Qualified',won:'Won',lost:'Lost'};
+const LSOURCE={contact_form:'Contact form',booking:'Booking',manual:'Added manually'};
+const lv={status:'all',source:'all',range:'30',q:''};
+const pillFor=s=>({new:'warn',contacted:'',qualified:'info',won:'ok',lost:'off'}[s]||'');
+function leadsFiltered(){
+  const since=lv.range==='all'?0:Date.now()-(+lv.range)*864e5, q=lv.q.toLowerCase();
+  return leads.filter(l=>(lv.status==='all'||l.status===lv.status)&&(lv.source==='all'||l.source===lv.source)&&new Date(l.created_at).getTime()>=since
+    &&(!q||[l.name,l.email,l.phone,l.topic,l.message,channel(l)].join(' ').toLowerCase().includes(q)));
 }
-$('#faqNew').onclick=async()=>{const l=await A.list('faqs');faqForm(null,l)};
-function faqForm(q,list){
-  const isNew=!q; q=q||{group_en:list.length?list[list.length-1].group_en:'Trips and workshops',group_ar:list.length?list[list.length-1].group_ar:'الرحلات والورش',q_en:'',q_ar:'',a_en:'',a_ar:'',sort:list.length,published:true};
-  openDrawer(`<form id="faqForm" class="aform" novalidate><p class="eyebrow">${isNew?'New question':'Edit question'}</p><h2>${isNew?'Add a question':esc(q.q_en)}</h2>
-    <label class="switch"><input type="checkbox" name="published" ${q.published?'checked':''}><span>Show on the website</span></label>
-    <div class="g2"><div class="field"><label for="q-ge">Section (English)</label><input id="q-ge" name="group_en" value="${esc(q.group_en)}"></div><div class="field" dir="rtl"><label for="q-ga">القسم (عربي)</label><input id="q-ga" name="group_ar" value="${esc(q.group_ar)}"></div></div>
-    <div class="g2"><div class="field"><label for="q-qe">Question (English)</label><input id="q-qe" name="q_en" value="${esc(q.q_en)}"></div><div class="field" dir="rtl"><label for="q-qa">السؤال (عربي)</label><input id="q-qa" name="q_ar" value="${esc(q.q_ar)}"></div></div>
-    <div class="g2"><div class="field"><label for="q-ae">Answer (English)</label><textarea id="q-ae" name="a_en" rows="6">${esc(q.a_en)}</textarea></div><div class="field" dir="rtl"><label for="q-aa">الإجابة (عربي)</label><textarea id="q-aa" name="a_ar" rows="6">${esc(q.a_ar)}</textarea></div></div>
-    <p class="err" id="qErr" hidden></p>
-    <div class="a-actions"><button class="btn solid" type="submit">${isNew?'Add question':'Save'}</button>${isNew?'':'<button class="btn danger" type="button" id="qDel">Delete</button>'}</div></form>`);
-  const f=$('#faqForm');
-  f.addEventListener('submit',async e=>{e.preventDefault();const r={id:q.id,sort:q.sort,published:f.published.checked};['group_en','group_ar','q_en','q_ar','a_en','a_ar'].forEach(k=>r[k]=f[k].value.trim());
-    if(!r.q_en||!r.a_en||!r.q_ar||!r.a_ar){$('#qErr').textContent='Fill in the question and answer in both languages.';$('#qErr').hidden=false;return}
-    try{await A.save('faqs',r);closeDrawer();toast('Question saved');renderFaq()}catch(x){$('#qErr').textContent=errMsg(x);$('#qErr').hidden=false}});
-  if(!isNew) armDelete($('#qDel'),async()=>{await A.remove('faqs',q.id);closeDrawer();toast('Question deleted');renderFaq()});
+function leadRows(list){
+  return `<table class="tbl"><thead><tr><th>Received</th><th>Name</th><th>Source</th><th>Topic</th><th>Channel</th><th class="num">Value</th><th>Status</th></tr></thead><tbody>${
+    list.map(l=>`<tr data-lead="${l.id}" tabindex="0"><td>${fmtWhen(l.created_at)}</td><td>${esc(l.name)}<small>${esc(l.email||l.phone)}</small></td>
+    <td><span class="pill">${LSOURCE[l.source]||l.source}</span></td><td>${esc(l.topic)}</td><td>${esc(channel(l))}</td>
+    <td class="num">${l.value_aed?money(l.value_aed):''}</td><td><span class="pill ${pillFor(l.status)}">${LSTATUS[l.status]||l.status}</span></td></tr>`).join('')}</tbody></table>`;
 }
-
-/* ---------- gallery ---------- */
-const siteUrl = u => /^(https?:|blob:|data:)/.test(u) ? u : u;  // admin.html sits at the site root
-async function renderGallery(){
-  const list=await A.list('gallery');
-  $('#galGrid').innerHTML = list.length ? list.map((g,i)=>`<figure class="gcard${g.published?'':' draft'}"><img src="${esc(siteUrl(g.thumb_url))}" alt="${esc(g.alt_en)}" loading="lazy">
-    <figcaption><b>${esc(g.name_en)}</b><small>${CATS[g.category]||g.category} · ${esc(g.taxon)}${g.published?'':' · hidden'}</small>
-    <span class="gact"><button type="button" class="ib" data-gmove="${g.id}" data-dir="-1" ${i===0?'disabled':''} aria-label="Move earlier">←</button><button type="button" class="ib" data-gmove="${g.id}" data-dir="1" ${i===list.length-1?'disabled':''} aria-label="Move later">→</button><button type="button" class="btn" data-gedit="${g.id}">Edit</button></span></figcaption></figure>`).join('')
-    : `<p class="empty">No photographs yet. ${MBM.live?'Run seed.sql to load the current gallery, or upload one.':'Upload a photograph to see how it works.'}</p>`;
-  $('#galGrid').onclick=async e=>{
-    const ed=e.target.closest('[data-gedit]'); if(ed){galForm(list.find(g=>g.id===ed.dataset.gedit),list);return}
-    const mv=e.target.closest('[data-gmove]'); if(mv){const i=list.findIndex(g=>g.id===mv.dataset.gmove),j=i+(+mv.dataset.dir);
-      try{await Promise.all([A.save('gallery',{id:list[i].id,sort:j}),A.save('gallery',{id:list[j].id,sort:i})]);renderGallery()}catch(x){toast(errMsg(x),1)}}
-  };
+function renderLeads(){
+  $$('#ldStatus button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===lv.status));
+  $('#ldSource').value=lv.source;$('#ldRange').value=lv.range;$('#ldSearch').value=lv.q;
+  const list=leadsFiltered(), won=list.filter(l=>l.status==='won');
+  const val=won.reduce((s,l)=>s+(+l.value_aed||0),0), closed=list.filter(l=>l.status==='won'||l.status==='lost').length;
+  $('#ldSummary').innerHTML=`<span><b>${list.length}</b> leads</span><span><b>${list.filter(l=>l.status==='new').length}</b> new</span>
+    <span><b>${closed?Math.round(won.length/closed*100):0}%</b> won of closed</span><span><b>${money(val)}</b> AED won</span>`;
+  $('#ldTable').innerHTML=list.length?leadRows(list):`<p class="empty">No leads match these filters.</p>`;
 }
-$('#galNew').onclick=async()=>{const l=await A.list('gallery');galForm(null,l)};
-function resize(file, max){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height));
-  const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-  c.toBlob(b=>b?res(b):rej(new Error('resize_failed')),'image/jpeg',.85)};img.onerror=()=>rej(new Error('image_unreadable'));img.src=URL.createObjectURL(file)})}
-function galForm(g,list){
-  const isNew=!g; g=g||{name_en:'',name_ar:'',taxon:'',taxon_italic:false,category:'other',alt_en:'',alt_ar:'',sort:list.length,published:true,image_url:'',thumb_url:''};
-  openDrawer(`<form id="galForm" class="aform" novalidate><p class="eyebrow">${isNew?'New photograph':'Edit photograph'}</p><h2>${isNew?'Upload a photograph':esc(g.name_en)}</h2>
-    ${g.thumb_url?`<img class="gprev" src="${esc(siteUrl(g.thumb_url))}" alt="">`:''}
-    <div class="field"><label for="g-file">${isNew?'Photograph (JPG or PNG)':'Replace photograph (optional)'}</label><input id="g-file" name="file" type="file" accept="image/jpeg,image/png,image/webp"></div>
-    <label class="switch"><input type="checkbox" name="published" ${g.published?'checked':''}><span>Show in the gallery</span></label>
-    <div class="g2"><div class="field"><label for="g-ne">Common name (English)</label><input id="g-ne" name="name_en" value="${esc(g.name_en)}"></div><div class="field" dir="rtl"><label for="g-na">الاسم الشائع (عربي)</label><input id="g-na" name="name_ar" value="${esc(g.name_ar)}"></div></div>
-    <div class="g3"><div class="field"><label for="g-tx">Scientific group</label><input id="g-tx" name="taxon" value="${esc(g.taxon)}" placeholder="e.g. Salticidae"></div>
-      <div class="field"><label for="g-cat">Gallery section</label><select id="g-cat" name="category">${Object.entries(CATS).map(([k,v])=>`<option value="${k}"${g.category===k?' selected':''}>${v}</option>`).join('')}</select></div>
-      <label class="switch small"><input type="checkbox" name="taxon_italic" ${g.taxon_italic?'checked':''}><span>Italic (genus or species name)</span></label></div>
-    <div class="g2"><div class="field"><label for="g-ae">Alt text for search engines (English)</label><textarea id="g-ae" name="alt_en" rows="3" placeholder="What the photo shows, + Maryam Aalali + UAE">${esc(g.alt_en)}</textarea></div>
-      <div class="field" dir="rtl"><label for="g-aa">النص البديل (عربي)</label><textarea id="g-aa" name="alt_ar" rows="3">${esc(g.alt_ar)}</textarea></div></div>
-    <p class="err" id="gErr" hidden></p>
-    <div class="a-actions"><button class="btn solid" type="submit" id="gSave">${isNew?'Upload and add':'Save'}</button>${isNew?'':'<button class="btn danger" type="button" id="gDel">Delete</button>'}</div></form>`);
-  const f=$('#galForm'), er=$('#gErr');
-  f.addEventListener('submit',async e=>{e.preventDefault();er.hidden=true;
-    const r={id:g.id,sort:g.sort,published:f.published.checked,taxon_italic:f.taxon_italic.checked,category:f.category.value};['name_en','name_ar','taxon','alt_en','alt_ar'].forEach(k=>r[k]=f[k].value.trim());
-    const file=f.file.files[0];
-    if(isNew&&!file){er.textContent='Choose a photograph to upload.';er.hidden=false;return}
-    if(!r.name_en||!r.name_ar){er.textContent='Add the name in both languages.';er.hidden=false;return}
-    if(!r.alt_en||!r.alt_ar){er.textContent='Add alt text in both languages; it helps the photo appear in image search.';er.hidden=false;return}
-    const btn=$('#gSave');btn.disabled=true;btn.textContent='Uploading…';
-    try{
-      if(file){const base=r.name_en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-macro-uae';
-        r.image_url=await A.uploadGalleryImage(await resize(file,1800),base+'.jpg');r.thumb_url=await A.uploadGalleryImage(await resize(file,900),base+'-thumb.jpg')}
-      await A.save('gallery',r);closeDrawer();toast('Gallery updated');renderGallery()
-    }catch(x){er.textContent=errMsg(x);er.hidden=false;btn.disabled=false;btn.textContent='Save'}});
-  if(!isNew) armDelete($('#gDel'),async()=>{await A.remove('gallery',g.id);closeDrawer();toast('Photograph removed from the gallery');renderGallery()});
+$('#ldStatus').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){lv.status=b.dataset.s;renderLeads()}});
+$('#ldSource').onchange=e=>{lv.source=e.target.value;renderLeads()};
+$('#ldRange').onchange=e=>{lv.range=e.target.value;renderLeads()};
+$('#ldSearch').addEventListener('input',e=>{lv.q=e.target.value.trim();renderLeads()});
+$('#ldNew').onclick=()=>leadForm();
+$('#ldExport').addEventListener('click',e=>{const b=e.target.closest('[data-fmt]');if(!b)return;
+  const H=['Received','Name','Email','Phone','Source','Topic','Message','Status','Value AED','Notes','Language','Page','utm_source','utm_medium','utm_campaign','utm_term','utm_content','Referrer','Landing page','Booking ref'];
+  exportRows('leads',H,leadsFiltered().map(l=>{const a=l.attribution||{},bk=bookings.find(x=>x.id===l.booking_id);
+    return [l.created_at,l.name,l.email,l.phone,LSOURCE[l.source]||l.source,l.topic,l.message,LSTATUS[l.status]||l.status,l.value_aed??'',l.notes,l.lang,l.page,
+      a.utm_source||'',a.utm_medium||'',a.utm_campaign||'',a.utm_term||'',a.utm_content||'',a.referrer||'',a.landing_page||'',bk?bk.ref:'']}),b.dataset.fmt)});
+document.addEventListener('click',e=>{const r=e.target.closest('[data-lead]');if(r)leadDetail(leads.find(l=>l.id===r.dataset.lead))});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-lead]'))e.target.click()});
+function leadDetail(l){
+  if(!l)return;
+  const a=l.attribution||{},wa=(l.phone||'').replace(/[^\d]/g,''),bk=bookings.find(x=>x.id===l.booking_id);
+  const attr=Object.entries(a).filter(([,v])=>v).map(([k,v])=>`<div><dt>${esc(k.replace(/_/g,' '))}</dt><dd>${/^https?:/.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)}</dd></div>`).join('');
+  openDrawer(`
+    <p class="eyebrow">${LSOURCE[l.source]||l.source} · ${fmtWhen(l.created_at)}</p>
+    <h2>${esc(l.name)}</h2>
+    <div class="statusbar" role="group" aria-label="Lead status">${Object.entries(LSTATUS).map(([k,v])=>`<button type="button" class="btn${l.status===k?' solid':''}" data-lset="${k}" aria-pressed="${l.status===k}">${v}</button>`).join('')}</div>
+    <dl class="kv">
+      ${l.email?`<div><dt>Email</dt><dd><a href="mailto:${esc(l.email)}">${esc(l.email)}</a></dd></div>`:''}
+      ${l.phone?`<div><dt>Phone</dt><dd dir="ltr">${esc(l.phone)}${wa?` · <a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>`:''}</dd></div>`:''}
+      <div><dt>Topic</dt><dd>${esc(l.topic)||'—'}</dd></div>
+      <div><dt>Language</dt><dd>${l.lang==='ar'?'Arabic':'English'} · ${esc(l.page)}</dd></div>
+      ${bk?`<div><dt>Booking</dt><dd><button type="button" class="tlink" data-booking="${bk.id}">${esc(bk.ref)} · ${esc(tripLabel(tripOf(bk.trip_id)))} · ${bk.status}</button></dd></div>`:''}
+    </dl>
+    ${l.message?`<h3 class="sub">Message</h3><p class="msg">${esc(l.message)}</p>`:''}
+    <h3 class="sub">Campaign attribution</h3>
+    ${attr?`<dl class="kv">${attr}</dl>`:`<p class="muted small">Direct visit: no campaign tags or referring site.</p>`}
+    <form class="aform" id="leadEdit" novalidate>
+      <div class="g2"><div class="field"><label for="l-val">Deal value (AED)</label><input id="l-val" type="number" min="0" step="1" value="${l.value_aed??''}"></div></div>
+      <div class="field"><label for="l-notes">Private notes</label><textarea id="l-notes" rows="4">${esc(l.notes||'')}</textarea></div>
+      <div class="a-actions"><button class="btn solid" type="submit">Save</button><button class="btn danger" type="button" id="lDel">Delete lead</button></div>
+    </form>`);
+  $$('[data-lset]').forEach(btn=>btn.onclick=async()=>{try{Object.assign(l,await A.saveLead({id:l.id,status:btn.dataset.lset}));await refresh();toast('Lead marked '+LSTATUS[btn.dataset.lset].toLowerCase());leadDetail(l);if(location.hash==='#leads'||location.hash==='#overview'||!location.hash)route()}catch(x){toast(errMsg(x),1)}});
+  $('#leadEdit').addEventListener('submit',async e=>{e.preventDefault();const v=$('#l-val').value;
+    try{Object.assign(l,await A.saveLead({id:l.id,notes:$('#l-notes').value,value_aed:v===''?null:+v}));await refresh();toast('Lead saved');route()}catch(x){toast(errMsg(x),1)}});
+  armDelete($('#lDel'),async()=>{await A.deleteLead(l.id);await refresh();closeDrawer();toast('Lead deleted');route()});
+}
+function leadForm(){
+  openDrawer(`<form class="aform" id="leadNew" novalidate><p class="eyebrow">New lead</p><h2>Add a lead</h2>
+    <p class="muted small">For enquiries that came by phone, WhatsApp, email or in person.</p>
+    <div class="g2"><div class="field"><label for="n-name">Name</label><input id="n-name"></div><div class="field"><label for="n-topic">Topic</label><input id="n-topic" placeholder="e.g. School workshop"></div></div>
+    <div class="g2"><div class="field"><label for="n-email">Email</label><input id="n-email" type="email"></div><div class="field"><label for="n-phone">Phone</label><input id="n-phone" type="tel" dir="ltr"></div></div>
+    <div class="g2"><div class="field"><label for="n-src">How did they find Maryam?</label><input id="n-src" placeholder="e.g. instagram, friend, exhibition"></div><div class="field"><label for="n-val">Deal value (AED, optional)</label><input id="n-val" type="number" min="0"></div></div>
+    <div class="field"><label for="n-msg">Notes</label><textarea id="n-msg" rows="4"></textarea></div>
+    <p class="err" id="nErr" hidden></p>
+    <div class="a-actions"><button class="btn solid" type="submit">Add lead</button></div></form>`);
+  $('#leadNew').addEventListener('submit',async e=>{e.preventDefault();const name=$('#n-name').value.trim();
+    if(!name){$('#nErr').textContent='Add a name.';$('#nErr').hidden=false;return}
+    const src=$('#n-src').value.trim(),v=$('#n-val').value;
+    try{await A.saveLead({source:'manual',name,email:$('#n-email').value.trim(),phone:$('#n-phone').value.trim(),topic:$('#n-topic').value.trim(),message:$('#n-msg').value.trim(),
+      lang:'en',page:'',status:'new',notes:'',value_aed:v===''?null:+v,attribution:src?{utm_source:src.toLowerCase(),utm_medium:'offline'}:{}});
+      await refresh();closeDrawer();toast('Lead added');location.hash='#leads';route()}catch(x){$('#nErr').textContent=errMsg(x);$('#nErr').hidden=false}});
 }
 
 /* ---------- auth + boot ---------- */
@@ -343,12 +375,12 @@ async function enter(){
   $('#login').hidden=true;$('#app').hidden=false;
   $('#modeBadge').textContent=MBM.live?'Live':'Preview';$('#modeBadge').className='pill '+(MBM.live?'ok':'warn');
   $('#demoBar').hidden=MBM.live;
-  try{await refresh()}catch(x){toast(errMsg(x),1)}
+  try{await Promise.all([refresh(), window.CMS?CMS.init():null])}catch(x){toast(errMsg(x),1)}
   route();
 }
 window.addEventListener('hashchange',()=>{if(!$('#app').hidden)route()});
 $('#signOut').onclick=async()=>{await A.signOut();location.hash='';location.reload()};
-$('#resetDemo').onclick=async()=>{A.resetDemo();await refresh();route();toast('Preview data reset')};
+$('#resetDemo').onclick=async()=>{A.resetDemo();await refresh();if(window.CMS)await CMS.init(true);route();toast('Preview data reset')};
 $('#loginForm').addEventListener('submit',async e=>{
   e.preventDefault();const er=$('#lErr');er.hidden=true;const btn=e.target.querySelector('button');btn.disabled=true;
   try{await A.signIn(e.target.email.value.trim(),e.target.password.value);

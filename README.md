@@ -1,27 +1,35 @@
 # macro by maryam
 
-Bilingual (English / Arabic) website for Emirati macro photographer **Maryam Aalali**, with an availability calendar, bank-transfer booking form and an admin panel.
+Bilingual (English / Arabic) website for Emirati macro photographer **Maryam Aalali**: availability calendar, bank-transfer booking form, lead tracking, and an admin CMS that edits every text, image, SEO/GEO setting, the sitemap and llms.txt without touching code.
 
 ## Folders
 
-| Folder | What it is |
+| Path | What it is |
 | --- | --- |
-| `public/` | The website. Deploy this folder as-is to any static host (Netlify, Vercel, Cloudflare Pages, cPanel). English pages at the root, Arabic in `public/ar/`, admin at `public/admin.html`. |
-| `supabase/` | `schema.sql` (tables, security rules, booking function, storage) and `seed.sql` (starter content). Run both once in the Supabase SQL Editor. |
-| `src/` | Source used to generate the HTML pages: `build.py`, styles and scripts. Edit here, then run `python3 src/build.py` to regenerate `public/`. |
-| `originals/` | Source material: original photos, full-resolution portfolio images, brand guidelines and portfolio PDF. Not deployed. |
-| `SETUP.md` | Step-by-step go-live guide: Supabase, admin login, connecting the site, publishing, testing. |
+| `server.py` | The web server (Python standard library). Renders pages, sitemap, robots and llms.txt from content published in the admin. Runs on Replit Autoscale. |
+| `public/` | Static files: CSS, JS, images, `admin.html`, plus a static copy of every page (fallback). |
+| `src/content.json` | Default website content. The admin stores edits on top of it in Supabase. |
+| `src/render.py` | Page templates (English at `/`, Arabic at `/ar/`), JSON-LD, sitemap, robots, llms.txt. |
+| `src/admin_page.py`, `src/admin.js`, `src/cms.js` | Admin: overview, leads, bookings, calendar (`admin.js`) and website CMS (`cms.js`). |
+| `src/build.py` | Copies assets to `public/` and writes static pages. `--live` builds from published content. |
+| `supabase/` | `schema.sql` (tables, security rules, functions, storage) and `seed.sql` (template trip). |
+| `originals/` | Original photos, brand guidelines and portfolio. Not deployed. |
+| `SETUP.md` | Go-live guide: Supabase, admin login, Replit Secrets and deployment, daily use. |
 
-## Going live
+## How publishing works
 
-1. Follow `SETUP.md` to create the Supabase project and Maryam's admin login.
-2. Put the Supabase Project URL and anon key in `public/assets/config.js`.
-3. Deploy `public/`. Until `config.js` is filled, the booking page and admin run in preview mode with example data.
+1. Edit in `/admin.html` → **Save draft** (stored in `cms_content.draft`).
+2. **Preview** renders any page with your drafts on the live server.
+3. **Publish** moves all drafts live in one step, saves a version in `cms_history` and tells the server to refresh. Visitors see the change on the next page load.
+4. **Restore** loads any earlier version as drafts.
 
-## Editing content
+## Development
 
-- Trips, bookings, bank details, contact details, FAQ and gallery: in the admin panel (`/admin.html`).
-- Page texts, SEO titles and descriptions, alt text and menus: in `src/build.py`, then rebuild (needs Python 3 and Pillow: `pip install pillow`).
-- The site domain is set in `src/build.py` (`DOMAIN`). It is used in canonical links, hreflang, `sitemap.xml`, `robots.txt` and `llms.txt`.
+```sh
+python3 src/build.py   # after changing anything in src/ (Python 3.12+)
+python3 server.py      # http://localhost:5000
+```
+
+Without Supabase settings, everything runs in preview mode with example data stored in the browser.
 
 Brand identity by Ola Allouz. All photographs © Maryam Aalali.

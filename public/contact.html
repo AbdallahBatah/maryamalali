@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact Maryam Aalali | Book a Trip or Workshop</title>
 <meta name="google-site-verification" content="7HgB_gmNNNafWjOsyUokJCXgjdEiCMhJ017e7nbNmRk">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-CQBGP1Z1RW"></script>
 <script>
@@ -11,7 +12,6 @@
   gtag('js', new Date());
   gtag('config', 'G-CQBGP1Z1RW');
 </script>
-<title>Contact Maryam Aalali | Book a Trip or Workshop</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Book an exploration trip, a children&#x27;s workshop, an exhibition or a print with Emirati macro photographer Maryam Aalali. Email, WhatsApp and Instagram.">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -88,27 +88,26 @@
     <h1 style="margin-top:2rem"><span class="kicker">Book a trip, workshop, exhibition or print</span>Let's look closer, together.</h1>
     <p class="lead muted" style="margin-top:1.5rem">Prints, exhibitions, exploration trips, children's trips, educational photography workshops, commissions and media requests.</p>
     <dl class="details">
-      <div class="detail"><dt>Email</dt><dd><a class="v" href="mailto:maryamaalali@live.com">maryamaalali@live.com</a><button class="copy" type="button" data-copy="maryamaalali@live.com">Copy</button></dd></div>
-      <div class="detail"><dt>Phone · WhatsApp</dt><dd><a class="v" href="https://wa.me/971529137373" target="_blank" rel="noopener">+971 52 913 7373</a><button class="copy" type="button" data-copy="+971529137373">Copy</button></dd></div>
-      <div class="detail"><dt>Instagram</dt><dd><a class="v" href="https://www.instagram.com/macrobymaryam/" target="_blank" rel="noopener">@macrobymaryam</a></dd></div>
-      <div class="detail"><dt>Based in</dt><dd><span>United Arab Emirates</span></dd></div>
+      <div class="detail"><dt>Email</dt><dd><a class="v" href="mailto:maryamaalali@live.com">maryamaalali@live.com</a><button class="copy" type="button" data-copy="maryamaalali@live.com">Copy</button></dd></div><div class="detail"><dt>Phone · WhatsApp</dt><dd><a class="v" href="https://wa.me/971529137373" target="_blank" rel="noopener">+971 52 913 7373</a><button class="copy" type="button" data-copy="+971529137373">Copy</button></dd></div><div class="detail"><dt>Instagram</dt><dd><a class="v" href="https://www.instagram.com/macrobymaryam/" target="_blank" rel="noopener">@macrobymaryam</a></dd></div><div class="detail"><dt>Based in</dt><dd><span>United Arab Emirates</span></dd></div>
     </dl>
   </div>
-  <form class="inq" id="inq" novalidate>
+  <form class="inq" id="inq" novalidate data-sending="Sending…" data-failed="The message could not be sent. Copy it below and email it instead.">
     <h2>Send an inquiry</h2>
     <div class="two">
       <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Full name"></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
     </div>
     <fieldset class="field"><legend>What is it about?</legend><div class="chips"><label><input type="radio" name="topic" id="t-0" value="Print purchase" checked><span>Print purchase</span></label><label><input type="radio" name="topic" id="t-1" value="Exhibition"><span>Exhibition</span></label><label><input type="radio" name="topic" id="t-2" value="Exploration trip"><span>Exploration trip</span></label><label><input type="radio" name="topic" id="t-3" value="Children&#x27;s trip or workshop"><span>Children's trip or workshop</span></label><label><input type="radio" name="topic" id="t-4" value="Photography workshop"><span>Photography workshop</span></label><label><input type="radio" name="topic" id="t-5" value="Commission"><span>Commission</span></label><label><input type="radio" name="topic" id="t-6" value="Media"><span>Media</span></label></div></fieldset>
-    <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Dates, location, group size, ages, or the photograph number you're interested in."></textarea></div>
+    <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Dates, location, group size, ages, or the photograph number you&#x27;re interested in."></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
     <p class="err" id="err" hidden></p>
-    <div><button class="btn solid" type="submit">Prepare message <span class="arrow">→</span></button></div>
+    <div><button class="btn solid" type="submit" id="inqSubmit">Send message <span class="arrow">→</span></button></div>
     <div class="ready" id="ready" hidden>
       <p>Your message is ready. Copy it, or open it in your email app, and send it to maryamaalali@live.com.</p>
       <pre id="readyTxt"></pre>
       <div class="acts"><button class="btn" type="button" id="copyMsg">Copy message</button><a class="btn" id="mailMsg" href="mailto:maryamaalali@live.com">Open in email</a></div>
     </div>
+    <div class="sent" id="sent" hidden tabindex="-1"><h3>Thank you. Your message has reached Maryam.</h3><p>She usually replies within two working days by email or WhatsApp.</p></div>
   </form>
 </div>
 </main>
@@ -125,10 +124,7 @@
       <nav class="fcol" aria-label="Projects"><p class="fh">Projects</p><ul><li><a href="projects.html#documentation">Macro documentation of UAE biodiversity</a></li><li><a href="projects.html#bees">Documenting the beauty of bees</a></li><li><a href="projects.html#trips">Exploration trips</a></li><li><a href="projects.html#kids">Children's trips & workshops</a></li><li><a href="projects.html#exhibitions">Unseen beauty exhibitions</a></li></ul></nav>
       <nav class="fcol" aria-label="Gallery"><p class="fh">Gallery</p><ul><li><a href="gallery.html#butterflies">Butterflies & moths</a></li><li><a href="gallery.html#bees">Bees & wasps</a></li><li><a href="gallery.html#spiders">Spiders</a></li><li><a href="gallery.html#other">Other insects</a></li></ul></nav>
       <div class="fcol"><p class="fh">Contact</p><ul>
-        <li><a class="ltr" href="mailto:maryamaalali@live.com">maryamaalali@live.com</a></li>
-        <li><a class="ltr" href="https://wa.me/971529137373" target="_blank" rel="noopener">+971 52 913 7373</a></li>
-        <li><a class="ltr" href="https://www.instagram.com/macrobymaryam/" target="_blank" rel="noopener">@macrobymaryam</a></li>
-        <li>United Arab Emirates</li></ul></div>
+        <li><a class="ltr" href="mailto:maryamaalali@live.com">maryamaalali@live.com</a></li><li><a class="ltr" href="https://wa.me/971529137373" target="_blank" rel="noopener">+971 52 913 7373</a></li><li><a class="ltr" href="https://www.instagram.com/macrobymaryam/" target="_blank" rel="noopener">@macrobymaryam</a></li><li>United Arab Emirates</li></ul></div>
     </div>
     <div class="fine">
       <span>© 2026 Maryam Aalali · All photographs protected</span>
@@ -143,6 +139,7 @@
     <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photograph"><span>→</span></button></div>
   <div class="label" id="lbLabel"></div>
 </div>
+<script>window.MBM_SITE={"bank": {"bank_name": "ADIB", "account_holder": "MARYAM AL ALI", "account_number": "23906783", "iban": "AE380500000000023906783", "swift": "ABDIAEADXXX", "currency": "AED"}, "booking_note": {"en": "Please complete the registration by filling in the details below and uploading the payment confirmation.", "ar": "يرجى إكمال التسجيل بتعبئة البيانات أدناه ورفع إثبات الدفع."}, "contact": {"email": "maryamaalali@live.com", "phone": "+971529137373", "instagram": "macrobymaryam"}};</script>
 <script src="assets/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="assets/data.js"></script>

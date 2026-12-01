@@ -119,3 +119,9 @@ img{height:auto}
 .nav-cta{display:inline-flex;align-items:center;padding:.5rem .95rem !important;border:1px solid var(--moss) !important;color:var(--ivory) !important;font-size:.8125rem;letter-spacing:.04em;text-decoration:none;transition:background .25s,color .25s}
 .nav-cta:hover,.nav-cta[aria-current="page"]{background:var(--moss);color:var(--ink) !important}
 @media (max-width:880px){.cta-li{border:0 !important;padding-top:1.2rem}.nav-cta{font:400 1rem/1 var(--f-body) !important;padding:1rem 1.4rem !important}}
+/* contact form: spam trap + confirmation */
+.hp{position:absolute !important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sent{display:grid;gap:.8rem;padding:1.6rem;border:1px solid rgba(169,182,154,.45);background:rgba(169,182,154,.08)}
+.sent[hidden]{display:none}
+.sent h3{font:300 1.8rem/1.2 var(--f-display);color:var(--ivory)}
+.sent:focus{outline:none}

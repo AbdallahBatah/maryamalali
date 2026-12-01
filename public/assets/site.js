@@ -93,11 +93,17 @@ function copyText(t,btn,target){
 }
 $$('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copy,b,b.parentElement.querySelector('.v'))));
 
-/* ---------- inquiry form ---------- */
+/* ---------- inquiry form: saved as a lead (live), or prepared as an email (preview mode / failure) ---------- */
 const form=$('#inq');
 if(form){
-  form.addEventListener('submit',e=>{
-    e.preventDefault();const err=$('#err');
+  const site=window.MBM_SITE||{}, to=(site.contact&&site.contact.email)||'';
+  const prepare=(subject,body)=>{
+    $('#readyTxt').textContent=(AR?'الموضوع: ':'Subject: ')+subject+'\n\n'+body;
+    $('#mailMsg').href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    $('#ready').hidden=false;$('#ready').scrollIntoView({block:'nearest',behavior:'smooth'});
+  };
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();const err=$('#err'),btn=$('#inqSubmit');
     const name=form.name.value.trim(),email=form.email.value.trim(),msg=form.message.value.trim(),topic=form.topic.value;
     let p='';
     if(!name)p=AR?'أضف اسمك لتعرف مريم من يراسلها.':'Add your name so Maryam knows who is writing.';
@@ -106,37 +112,27 @@ if(form){
     err.hidden=!p;err.textContent=p;if(p)return;
     const subject=topic+' · '+name;
     const body=(AR?'مرحباً مريم،':'Hello Maryam,')+'\n\n'+msg+'\n\n'+name+'\n'+email;
-    $('#readyTxt').textContent=(AR?'الموضوع: ':'Subject: ')+subject+'\n\n'+body;
-    $('#mailMsg').href='mailto:maryamaalali@live.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    $('#ready').hidden=false;$('#ready').scrollIntoView({block:'nearest',behavior:'smooth'});
+    if(!(window.MBM&&MBM.live)){prepare(subject,body);if(window.MBM)MBM.submitLead({name,email,topic,message:msg,lang:AR?'ar':'en',company:form.company.value}).catch(()=>{});return}
+    const label=btn.innerHTML;btn.disabled=true;btn.textContent=form.dataset.sending||'…';
+    try{
+      await MBM.submitLead({name,email,topic,message:msg,lang:AR?'ar':'en',company:form.company.value});
+      $$('#inq > :not(#sent)').forEach(el=>el.hidden=true);const s=$('#sent');s.hidden=false;s.focus({preventScroll:true});s.scrollIntoView({block:'nearest',behavior:'smooth'});
+    }catch(x){
+      err.textContent=x.code==='too_many'?(AR?'أرسلت عدة رسائل خلال الساعة الأخيرة. يمكنك مراسلة مريم مباشرة بالبريد.':'You have sent several messages in the last hour. You can email Maryam directly instead.'):(form.dataset.failed||'');
+      err.hidden=false;prepare(subject,body);
+    }finally{btn.disabled=false;btn.innerHTML=label}
   });
   $('#copyMsg').addEventListener('click',e=>copyText($('#readyTxt').textContent,e.currentTarget,$('#readyTxt')));
 }
 
-/* ---------- live content edited in the admin panel (only when Supabase is connected) ---------- */
-if(window.MBM && MBM.live){
-  const pre=AR?'../':'', src=u=>/^(https?:|blob:|data:)/.test(u)?u:pre+u;
-  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const tr=(o,k)=>AR?(o[k+'_ar']||o[k+'_en']):o[k+'_en'];
-  MBM.settings().then(s=>{const c=s.contact;if(!c)return;
-    const digits=(c.phone||'').replace(/[^\d]/g,''), shown=(c.phone||'').replace(/^\+?971\s?(\d{2})\s?(\d{3})\s?(\d{4})$/,'+971 $1 $2 $3');
-    $$('a[href^="mailto:"]').forEach(a=>{if(a.id==='mailMsg')return;a.href='mailto:'+c.email;if(/@.+\./.test(a.textContent))a.textContent=c.email});
-    $$('a[href^="https://wa.me/"]').forEach(a=>{if(digits){a.href='https://wa.me/'+digits;if(/^\+?\d[\d\s]+$/.test(a.textContent.trim()))a.textContent=shown}});
-    $$('a[href*="instagram.com/"]').forEach(a=>{if(c.instagram){a.href='https://www.instagram.com/'+c.instagram+'/';if(a.textContent.trim().startsWith('@'))a.textContent='@'+c.instagram}});
-    $$('[data-copy]').forEach(b=>{if(b.dataset.copy.includes('@'))b.dataset.copy=c.email;else if(digits)b.dataset.copy='+'+digits});
-    $$('.mailbig').forEach(e=>e.textContent=c.email);
-  }).catch(()=>{});
-  const mas=$('#masonry');
-  if(mas) MBM.gallery().then(rows=>{if(!rows.length)return;
-    mas.innerHTML=rows.map((g,i)=>{const no=String(i+1).padStart(2,'0');
-      return `<figure class="g-item" data-cat="${esc(g.category)}"><button class="lb-open" type="button" data-full="${esc(src(g.image_url))}" aria-label="${AR?'عرض الصورة: ':'View photograph: '}${esc(tr(g,'name'))}"><img src="${esc(src(g.thumb_url))}" alt="${esc(tr(g,'alt'))}" loading="lazy" decoding="async"></button><figcaption class="label"><span class="no">${AR?'رقم ':'No. '}${no}</span><span class="nm">${esc(tr(g,'name'))}</span><span class="tx${g.taxon_italic?' it':''}">${esc(g.taxon)}</span></figcaption></figure>`}).join('');
-    $$('#filters [data-f]').forEach(b=>{const n=b.dataset.f==='all'?rows.length:rows.filter(r=>r.category===b.dataset.f).length;const sup=b.querySelector('sup');if(sup)sup.textContent=n});
-    applyFilter(location.hash.slice(1)||'all');
-  }).catch(()=>{});
-  const fg=$('#faqGroups');
-  if(fg) MBM.faqs().then(rows=>{if(!rows.length)return;const groups=[];
-    rows.forEach(r=>{let g=groups.find(x=>x.k===r.group_en);if(!g)groups.push(g={k:r.group_en,t:tr(r,'group'),q:[]});g.q.push(r)});
-    fg.innerHTML=groups.map(g=>`<section class="faq-group"><h2>${esc(g.t)}</h2><div class="faq-list">${g.q.map(q=>`<details><summary>${esc(tr(q,'q'))}</summary><div class="ans"><p>${esc(tr(q,'a'))}</p></div></details>`).join('')}</div></section>`).join('');
-  }).catch(()=>{});
-}
+/* ---------- campaign attribution: first and last touch, kept in this browser only ---------- */
+try{
+  const q=new URLSearchParams(location.search),hit={};
+  ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'].forEach(k=>{const v=q.get(k);if(v)hit[k]=v.slice(0,300)});
+  const ref=document.referrer&&!document.referrer.startsWith(location.origin)?document.referrer.slice(0,300):'';
+  const saved=JSON.parse(localStorage.getItem('mbm-attr')||'{}');
+  if(!saved.first)saved.first=Object.assign({landing_page:location.pathname,referrer:ref,first_seen:new Date().toISOString()},hit);
+  if(Object.keys(hit).length||ref)saved.last=Object.assign({landing_page:location.pathname,referrer:ref},hit);
+  localStorage.setItem('mbm-attr',JSON.stringify(saved));
+}catch(e){}
 })();

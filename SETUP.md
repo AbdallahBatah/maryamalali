@@ -1,30 +1,32 @@
 # macro by maryam: go-live guide
 
-The website works in **preview mode** until it is connected to Supabase (database, file storage and admin login). In preview mode the calendar shows example dates and nothing is saved for real. Follow these steps once.
+Until the site is connected to Supabase (database, file storage, admin login), the booking page and the admin run in **preview mode**: example trips, bookings and leads, and nothing is saved for real. Follow these steps once.
 
 ## 1. Create the Supabase project (10 minutes)
 
-1. Sign up at supabase.com and create a new project. Choose the region closest to the UAE that is offered, and save the database password somewhere safe.
-2. Open **SQL Editor → New query**, paste the whole of `supabase/schema.sql`, and click **Run**.
-3. New query again: paste `supabase/seed.sql` and **Run**. This loads the bank details, contact details, the 12 FAQ answers, the 20 gallery photos, and a hidden "Macro Walk" template trip.
+1. Sign up at supabase.com and create a project. Pick the region closest to the UAE that is offered, and keep the database password somewhere safe.
+2. **SQL Editor → New query**: paste all of `supabase/schema.sql` and **Run**. It creates the tables (trips, bookings, leads, website content and history), the security rules and two storage buckets: `receipts` (private) and `media` (public, for images uploaded in the admin). It is safe to run again after updates.
+3. New query: paste `supabase/seed.sql` and **Run**. It adds a hidden "Macro Walk" template trip. Website content needs no seed: the site uses its built-in content until you publish edits.
 
 ## 2. Create Maryam's admin login
 
-1. **Authentication → Users → Add user → Create new user**. Enter Maryam's email and a strong password, and tick **Auto confirm user**.
-2. **Authentication → Sign In / Providers**: turn **off** "Allow new users to sign up". Only accounts you create can sign in.
-3. SQL Editor, run (with her real email):
+1. **Authentication → Users → Add user → Create new user**. Enter her email and a strong password, tick **Auto confirm user**.
+2. **Authentication → Sign In / Providers**: turn **off** "Allow new users to sign up".
+3. SQL Editor (with her real email):
 
 ```sql
 insert into public.admins (user_id)
 select id from auth.users where email = 'maryamaalali@live.com';
 ```
 
-To add a second admin later, create the user the same way and run the same query with their email.
+Add a second admin the same way.
 
 ## 3. Connect the website
 
-1. **Project Settings → API**. Copy the **Project URL** and the **anon public** key.
-2. Open `assets/config.js` and paste them:
+**Project Settings → API**: copy the **Project URL** and the **anon public** key.
+
+1. In Replit, **Tools → Secrets**: add `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+2. In `public/assets/config.js`, paste the same two values:
 
 ```js
 window.MBM_CONFIG = {
@@ -33,33 +35,50 @@ window.MBM_CONFIG = {
 };
 ```
 
-The anon key is designed to be public. Never paste the `service_role` key into the website.
+The anon key is designed to be public. Never paste the `service_role` key into the project.
 
-## 4. Publish the site
+## 4. Deploy on Replit
 
-Upload the whole folder (keep the structure: `index.html`, `ar/`, `assets/`, `img/`, `sitemap.xml`, `robots.txt`, `llms.txt`) to any static host: Netlify (drag and drop), Vercel, Cloudflare Pages, or cPanel `public_html`. The `supabase/` folder and this guide don't need to be uploaded.
-
-**Domain:** the site assumes `https://macrobymaryam.com`. If the domain is different, find and replace `https://macrobymaryam.com` in all `.html` files, `sitemap.xml`, `robots.txt` and `llms.txt` before uploading.
-
-After launch, submit `https://YOUR-DOMAIN/sitemap.xml` in Google Search Console.
+1. **Deploy → Autoscale** (already set in `.replit`: run command `python3 server.py`, port 5000). Do not use a Static deployment: published CMS edits would not appear.
+2. Connect the domain under **Deployments → Settings → Link a domain**.
+3. In the admin, **SEO → Website address**: set the real domain (default `https://macrobymaryam.com`), then **Publish**. It is used in canonical links, hreflang, the sitemap, robots.txt and llms.txt.
+4. Submit `https://YOUR-DOMAIN/sitemap.xml` once in Google Search Console and Bing Webmaster Tools. It updates itself whenever you publish.
 
 ## 5. Test once
 
-1. Go to `/admin.html` and sign in.
-2. **Calendar & trips**: open the hidden Macro Walk template, use **Duplicate to this date** with a future date, then open the copy, tick **Visible on the website**, and save.
-3. On `/book.html`, book that trip with a test receipt image.
-4. In the admin **Bookings**, open it, check the receipt shows, then **Cancel booking** (the seats return to the calendar).
+1. `/admin.html` → sign in.
+2. **Calendar & trips**: open the hidden Macro Walk template, **Duplicate to this date** with a future date, open the copy, tick **Visible**, save.
+3. Book it on `/book.html` with a test receipt. Send a test message from `/contact.html`.
+4. Admin **Leads**: both appear, with their source. **Bookings**: open the booking, check the receipt, then cancel it.
+5. **Pages & text**: change one word on the home page → **Save draft** → **Publish** → reload the website.
 
 ## Daily use (for Maryam)
 
-- **Calendar & trips**: click **+** on a day to add a trip; click a trip to edit price, seats, time, place, what's included, rules, or hide it.
-- **Bookings**: new ones arrive as **Pending**. Open the booking, check the transfer receipt against the bank, then **Confirm payment**. Use the WhatsApp link to message the family. **Export CSV** gives a roster for the day.
-- **Payment details / Contact details / FAQ / Gallery**: edit and save; the website shows the change immediately.
+**Business**
+- **Overview**: new leads, bookings to check, next trips, where enquiries come from, unpublished website changes.
+- **Leads**: every contact-form message and booking, with campaign/source (UTM, Google Ads, Meta, referral). Set the status (New → Contacted → Qualified → Won / Lost), a value and notes. Export to Excel or CSV.
+- **Bookings**: check the receipt, **Confirm payment** or cancel. Export bookings or the participant list (names, children's ages, parents' mobiles, allergies) to Excel or CSV.
+- **Calendar & trips**: add, edit, hide or duplicate trips.
+
+**Website** (edits are drafts until published)
+- **Pages & text**: every heading, paragraph and button, English and Arabic.
+- **Menu & layout**: menu names, which pages show in the menu, which photo goes in each spot (hero, selected works, About portrait…).
+- **Images**: upload or replace photos (resized automatically), write alt text, see where each photo is used.
+- **Gallery**, **Projects**, **FAQ**: add, edit, reorder, hide.
+- **Contact & payment**: email, phone, Instagram, other profiles, bank details on the booking form, contact-form topics.
+
+**Search & AI**
+- **SEO**: title and description per page and language with a Google preview and a health checklist; share image; noindex; sitemap priority.
+- **GEO & llms.txt**: the summary AI assistants read, key facts, structured data about Maryam and her services, which AI crawlers are allowed.
+- **Sitemap & robots**: what search engines may crawl.
+- **Tracking**: GA4, Search Console, Bing, Google Tag Manager, Meta Pixel, custom code.
+
+**Publish & history**: see what is waiting, publish everything with a note, go back to any earlier version, download or load a full content backup, export all texts to Excel for translation or proofreading.
 
 ## Good to know
 
-- **Seats** are checked by the database at the moment of booking, so two people can't take the last seat at the same time. Cancelled bookings free their seats.
-- **Privacy**: bookings include children's names and ages and allergy details. Only admins can read bookings and receipts. Delete bookings and receipts you no longer need (for example, after each season).
-- **Email alerts** for new bookings are not set up yet. A simple next step is a Supabase Database Webhook on the `bookings` table that sends an email through a service such as Resend.
-- **Supabase free plan**: projects on the free plan may pause after a period without activity. Check Supabase's current plan terms; the paid plan keeps the project always on.
-- Text and photos edited in the admin appear for visitors straight away. Search engines pick them up as they re-crawl the pages.
+- **Seats** are checked by the database at the moment of booking, so two people can't take the last seat. Cancelled bookings free their seats.
+- **Spam**: the contact form has a hidden trap field and a limit of 5 messages per email per hour.
+- **Privacy**: bookings hold children's names, ages and allergy details. Only admins can read bookings, leads and receipts. Delete old bookings and receipts after each season.
+- **Email alerts** for new leads and bookings are not set up yet. Next step: a Supabase Database Webhook on `leads` that emails through a service such as Resend.
+- **Supabase free plan** projects may pause after a period of inactivity; check current plan terms. If Supabase is unreachable, the website keeps showing the last published content.

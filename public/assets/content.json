@@ -1,0 +1,1818 @@
+{
+ "site": {
+  "name_en": "Maryam Aalali",
+  "name_ar": "مريم آل علي",
+  "brand": "macro by maryam",
+  "email": "maryamaalali@live.com",
+  "phone": "+971529137373",
+  "phone_display": "+971 52 913 7373",
+  "instagram": "macrobymaryam",
+  "socials": [],
+  "location_en": "United Arab Emirates",
+  "location_ar": "دولة الإمارات العربية المتحدة",
+  "copyright": "Maryam Aalali"
+ },
+ "text": {
+  "common.no": {
+   "en": "No. ",
+   "ar": "رقم "
+  },
+  "menu.about_maryam": {
+   "en": "About Maryam",
+   "ar": "عن مريم"
+  },
+  "menu.an_emirati_macro_photographer": {
+   "en": "An Emirati macro photographer documenting UAE biodiversity.",
+   "ar": "مصورة ماكرو إماراتية توثّق التنوع البيولوجي في الإمارات."
+  },
+  "menu.meet_maryam": {
+   "en": "Meet Maryam",
+   "ar": "تعرّف على مريم"
+  },
+  "menu.my_story": {
+   "en": "My story",
+   "ar": "قصتي"
+  },
+  "menu.from_a_garden_curiosity": {
+   "en": "From a garden curiosity to local documentation",
+   "ar": "من فضول في حديقة البيت إلى التوثيق المحلي"
+  },
+  "menu.what_i_do": {
+   "en": "What I do",
+   "ar": "ما أقوم به"
+  },
+  "menu.documentation_trips_workshops_exhibitions": {
+   "en": "Documentation, trips, workshops, exhibitions",
+   "ar": "توثيق ورحلات وورش ومعارض"
+  },
+  "menu.behind_the_lens": {
+   "en": "Behind the lens",
+   "ar": "خلف العدسة"
+  },
+  "menu.fieldwork_from_first_light": {
+   "en": "Fieldwork from first light to after dark",
+   "ar": "العمل الميداني من أول ضوء حتى ما بعد الظلام"
+  },
+  "menu.questions": {
+   "en": "Questions",
+   "ar": "أسئلة شائعة"
+  },
+  "menu.macro_photography_trips_and": {
+   "en": "Macro photography, trips and booking",
+   "ar": "تصوير الماكرو والرحلات والحجز"
+  },
+  "menu.maryam_aalali_in_the": {
+   "en": "Maryam Aalali in the field",
+   "ar": "مريم آل علي في الميدان"
+  },
+  "menu.gallery": {
+   "en": "Gallery",
+   "ar": "المعرض"
+  },
+  "menu.gallery_lede": {
+   "en": "{count} macro photographs of UAE insects and spiders.",
+   "ar": "{count} صورة ماكرو لحشرات وعناكب الإمارات."
+  },
+  "menu.view_all": {
+   "en": "View all",
+   "ar": "عرض الكل"
+  },
+  "menu.projects": {
+   "en": "Projects",
+   "ar": "المشاريع"
+  },
+  "menu.exploration_trips_childrens_workshops": {
+   "en": "Exploration trips, children's workshops and exhibitions across the UAE.",
+   "ar": "رحلات استكشافية وورش للأطفال ومعارض في أنحاء الإمارات."
+  },
+  "menu.see_available_dates": {
+   "en": "See available dates",
+   "ar": "المواعيد المتاحة"
+  },
+  "menu.night_exploration_trip": {
+   "en": "Night exploration trip",
+   "ar": "رحلة استكشافية ليلية"
+  },
+  "menu.macro_by_maryam_home": {
+   "en": "macro by maryam, home",
+   "ar": "ماكرو باي مريم، الصفحة الرئيسية"
+  },
+  "menu.main": {
+   "en": "Main",
+   "ar": "القائمة الرئيسية"
+  },
+  "menu.menu": {
+   "en": "Menu",
+   "ar": "القائمة"
+  },
+  "menu.show_menu": {
+   "en": "Show {name} menu",
+   "ar": "إظهار قائمة {name}"
+  },
+  "footer.small_details_extraordinary_worlds": {
+   "en": "small details. extraordinary worlds.",
+   "ar": "تفاصيل صغيرة، عالم استثنائي."
+  },
+  "footer.maryam_aalali_is_an": {
+   "en": "Maryam Aalali is an Emirati macro photographer documenting insects, spiders and the biodiversity of the UAE, with exploration trips, children's trips and educational photography workshops.",
+   "ar": "مريم آل علي مصورة ماكرو إماراتية توثّق الحشرات والعناكب والتنوع البيولوجي في دولة الإمارات، وتقدّم رحلات استكشافية ورحلات للأطفال وورشاً تعليمية للتصوير."
+  },
+  "footer.site_pages": {
+   "en": "Site pages",
+   "ar": "صفحات الموقع"
+  },
+  "footer.pages": {
+   "en": "Pages",
+   "ar": "الصفحات"
+  },
+  "footer.other_language": {
+   "en": "النسخة العربية",
+   "ar": "English version"
+  },
+  "footer.projects": {
+   "en": "Projects",
+   "ar": "المشاريع"
+  },
+  "footer.gallery": {
+   "en": "Gallery",
+   "ar": "المعرض"
+  },
+  "footer.contact": {
+   "en": "Contact",
+   "ar": "تواصل"
+  },
+  "footer.all_photographs_protected": {
+   "en": "All photographs protected",
+   "ar": "جميع الصور محفوظة الحقوق"
+  },
+  "footer.sitemap": {
+   "en": "Sitemap",
+   "ar": "خريطة الموقع"
+  },
+  "footer.admin": {
+   "en": "Admin",
+   "ar": "الإدارة"
+  },
+  "footer.brand_identity_by_ola": {
+   "en": "Brand identity by Ola Allouz",
+   "ar": "الهوية البصرية: علا علّوز"
+  },
+  "common.photograph_viewer": {
+   "en": "Photograph viewer",
+   "ar": "عارض الصور"
+  },
+  "common.close": {
+   "en": "Close ✕",
+   "ar": "إغلاق ✕"
+  },
+  "common.previous_photograph": {
+   "en": "Previous photograph",
+   "ar": "الصورة السابقة"
+  },
+  "common.next_photograph": {
+   "en": "Next photograph",
+   "ar": "الصورة التالية"
+  },
+  "common.breadcrumb": {
+   "en": "Breadcrumb",
+   "ar": "مسار التنقل"
+  },
+  "common.view_photograph": {
+   "en": "View photograph: ",
+   "ar": "عرض الصورة: "
+  },
+  "home.loupe_2_5_move": {
+   "en": "Loupe ×2.5 · move across the wing",
+   "ar": "عدسة مكبّرة ×2.5 · مرّر فوق الجناح"
+  },
+  "home.emirati_macro_photographer_uae": {
+   "en": "Emirati macro photographer · UAE biodiversity",
+   "ar": "مصورة ماكرو إماراتية · التنوع البيولوجي في الإمارات"
+  },
+  "home.see_what_i_see": {
+   "en": "See what<br><em>I</em> see.",
+   "ar": "ما لا تراه<br>العيون"
+  },
+  "home.i_photograph_the_insects": {
+   "en": "I photograph the insects, spiders and small lives of the UAE, close enough to see what the eye usually misses.",
+   "ar": "أوثّق الحشرات والعناكب والكائنات الصغيرة في دولة الإمارات، عن قرب يكشف ما يفوت العين عادةً."
+  },
+  "home.view_the_gallery": {
+   "en": "View the gallery",
+   "ar": "استعرض المعرض"
+  },
+  "home.book_a_trip": {
+   "en": "Book a trip",
+   "ar": "احجز رحلة"
+  },
+  "home.every_small_creature_has": {
+   "en": "Every small creature has a role in our ecosystem, and <em>a story worth preserving.</em>",
+   "ar": "كل مخلوق، مهما كان صغيراً، يحمل قيمة ودوراً في <em>توازن بيئتنا.</em>"
+  },
+  "home.im_an_emirati_photographer": {
+   "en": "I'm an Emirati photographer documenting the biodiversity of the UAE. Through macro photography I explore tiny worlds and hidden details that often go unnoticed, and share them through exhibitions, exploration trips and educational workshops.",
+   "ar": "مصوّرة إماراتية تهتم بتوثيق التنوع البيولوجي في دولتنا. أقترب من العالم الصغير بعدسة الماكرو، وأبحث عن التفاصيل التي لا تُرى بالعين المجردة، وأشاركها عبر المعارض والرحلات الاستكشافية والورش التعليمية."
+  },
+  "home.read_my_story": {
+   "en": "Read my story",
+   "ar": "اقرأ قصتي"
+  },
+  "home.macro_documentation_of_uae": {
+   "en": "Macro documentation of UAE biodiversity",
+   "ar": "توثيق التنوع البيولوجي في الإمارات"
+  },
+  "home.selected_works": {
+   "en": "Selected works",
+   "ar": "أعمال مختارة"
+  },
+  "home.full_gallery": {
+   "en": "Full gallery · {count} photographs",
+   "ar": "المعرض الكامل · {count} صورة"
+  },
+  "home.in_the_field": {
+   "en": "In the field",
+   "ar": "في الميدان"
+  },
+  "home.projects": {
+   "en": "Projects",
+   "ar": "المشاريع"
+  },
+  "home.local_documentation_exploration_trips": {
+   "en": "Local documentation, exploration trips, children's trips, educational photography workshops and outdoor exhibitions.",
+   "ar": "توثيق محلي، رحلات استكشافية، رحلات أطفال، ورش تعليمية للتصوير ومعارض في الهواء الطلق."
+  },
+  "home.the_work_happens_close": {
+   "en": "The work happens close to the ground, from first light until long after dark.",
+   "ar": "يبدأ العمل قريباً من الأرض، من أول ضوء حتى ما بعد حلول الظلام بوقت طويل."
+  },
+  "home.questions": {
+   "en": "Questions",
+   "ar": "أسئلة شائعة"
+  },
+  "home.planning_a_trip_or": {
+   "en": "Planning a trip or a workshop?",
+   "ar": "تخطّط لرحلة أو ورشة؟"
+  },
+  "home.all_questions": {
+   "en": "All questions",
+   "ar": "جميع الأسئلة"
+  },
+  "home.work_with_maryam": {
+   "en": "Work with Maryam",
+   "ar": "تعاون معي"
+  },
+  "home.prints_exhibitions_field_trips": {
+   "en": "Prints, exhibitions, field trips and workshops.",
+   "ar": "مطبوعات، معارض، رحلات استكشافية وورش عمل."
+  },
+  "home.for_schools_museums_nature": {
+   "en": "For schools, museums, nature organisations and brands looking for a closer view of UAE nature.",
+   "ar": "للمدارس والمتاحف والجهات المعنية بالطبيعة والعلامات التجارية الباحثة عن نظرة أقرب إلى طبيعة الإمارات."
+  },
+  "home.start_an_inquiry": {
+   "en": "Start an inquiry",
+   "ar": "أرسل استفسارك"
+  },
+  "about.in_the_field_checking": {
+   "en": "In the field, checking the frame",
+   "ar": "في الميدان، أراجع اللقطة"
+  },
+  "about.about_emirati_macro_photographer": {
+   "en": "About · Emirati macro photographer",
+   "ar": "عن مريم · مصورة ماكرو إماراتية"
+  },
+  "about.an_emirati_dedicated_to": {
+   "en": "An Emirati dedicated to documenting the biodiversity of the UAE. Through my lens, I explore the tiny worlds and hidden details that often go unnoticed.",
+   "ar": "مصوّرة إماراتية تهتم بتوثيق التنوع البيولوجي في دولتنا. أقترب من العالم الصغير بعدستي، وأبحث عن التفاصيل التي لا تُرى بالعين المجردة."
+  },
+  "about.i_believe_every_small": {
+   "en": "I believe every small creature has a role in our ecosystem and a story worth preserving. My work aims to highlight the beauty of our local nature and share it with others.",
+   "ar": "أؤمن أن كل مخلوق مهما كان صغيراً يحمل قيمة ودوراً في توازن بيئتنا. ما أقوم بتوثيقه هو محاولة لحفظ جمال الطبيعة في الإمارات ومشاركته مع الآخرين."
+  },
+  "about.my_story": {
+   "en": "My story",
+   "ar": "قصتي"
+  },
+  "about.a_garden_curiosity_that": {
+   "en": "A garden curiosity that became local documentation.",
+   "ar": "فضول بدأ في حديقة البيت وأصبح توثيقاً محلياً."
+  },
+  "about.i_grew_up_watching": {
+   "en": "I grew up watching insects in our home gardens, a small curiosity that grew into a deep passion. Today, as an Emirati documenting biodiversity, I find myself returning to the tiny world I loved as a child.",
+   "ar": "كبرت وأنا أراقب الحشرات في حديقة البيت… فضول بسيط تحوّل مع الوقت إلى شغف عميق. واليوم، كإماراتية تهتم بتوثيق التنوع البيولوجي، أعود للعالم الصغير الذي أحببته منذ الطفولة."
+  },
+  "about.with_every_image_i": {
+   "en": "With every image, I learn something new about our rich environment and the life hidden within it.",
+   "ar": "ألتقط ما لا تراه العيون، وأتعلّم مع كل صورة شيئاً جديداً عن بيئتنا في دولة الإمارات."
+  },
+  "about.my_macro_journey_is": {
+   "en": "My macro journey is a journey of calm, reflection, and a desire to preserve the beauty of nature in my country.",
+   "ar": "رحلتي مع الماكرو هي رحلة هدوء وتأمل… وتوثيق جمال الطبيعة في دولتنا."
+  },
+  "about.what_i_do": {
+   "en": "What I do",
+   "ar": "ما أقوم به"
+  },
+  "about.theres_lots_of_magic": {
+   "en": "There's lots of magic in the tiny world.",
+   "ar": "اكتشف جمال العالم الصغير."
+  },
+  "about.behind_the_lens": {
+   "en": "Behind the lens",
+   "ar": "خلف العدسة"
+  },
+  "about.fieldwork_in_the_uae": {
+   "en": "Fieldwork in the UAE",
+   "ar": "العمل الميداني في الإمارات"
+  },
+  "gallery.view_photograph": {
+   "en": "View photograph: ",
+   "ar": "عرض الصورة: "
+  },
+  "gallery.macro_documentation_of_uae": {
+   "en": "Macro documentation of UAE biodiversity",
+   "ar": "توثيق التنوع البيولوجي في الإمارات"
+  },
+  "gallery.macro_photography_gallery": {
+   "en": "Macro photography gallery",
+   "ar": "معرض تصوير الماكرو"
+  },
+  "gallery.insects_spiders_bees_and": {
+   "en": "Insects, spiders, bees and butterflies photographed in the UAE. Each photograph is labelled the way a specimen would be: a catalogue number, a common name and the scientific group it belongs to.",
+   "ar": "حشرات وعناكب ونحل وفراشات مصوّرة في دولة الإمارات. كل صورة موسومة كما تُوسم العيّنات: رقم، واسم شائع، والمجموعة العلمية التي ينتمي إليها الكائن."
+  },
+  "gallery.all": {
+   "en": "All",
+   "ar": "الكل"
+  },
+  "gallery.filter_photographs": {
+   "en": "Filter photographs",
+   "ar": "تصفية الصور"
+  },
+  "gallery.this_gallery_is_part": {
+   "en": "This gallery is part of Maryam Aalali's ongoing local documentation of biodiversity in the United Arab Emirates. To buy a print, quote the catalogue number in your inquiry.",
+   "ar": "هذا المعرض جزء من التوثيق المحلي المستمر الذي تقوم به مريم آل علي للتنوع البيولوجي في دولة الإمارات العربية المتحدة. لشراء مطبوعة، اذكر رقم الصورة في استفسارك."
+  },
+  "gallery.send_an_inquiry": {
+   "en": "Send an inquiry",
+   "ar": "أرسل استفساراً"
+  },
+  "projects.exploration_trips_childrens_trips": {
+   "en": "Exploration trips · children's trips · photography workshops",
+   "ar": "رحلات استكشافية · رحلات أطفال · ورش تعليمية للتصوير"
+  },
+  "projects.looking_closer_together": {
+   "en": "Looking closer, together.",
+   "ar": "نقترب أكثر، معاً."
+  },
+  "projects.alongside_my_own_documentation": {
+   "en": "Alongside my own documentation of UAE biodiversity, I take people into the field and bring the small world to schools, communities and public spaces.",
+   "ar": "إلى جانب توثيق التنوع البيولوجي في الإمارات، أصطحب الناس إلى الميدان، وأنقل العالم الصغير إلى المدارس والمجتمعات والأماكن العامة."
+  },
+  "projects.bring_it_to_you": {
+   "en": "Bring it to you",
+   "ar": "نصل إليكم"
+  },
+  "projects.planning_a_trip_workshop": {
+   "en": "Planning a trip, workshop or exhibition for your school, community or organisation?",
+   "ar": "تخطّطون لرحلة أو ورشة أو معرض لمدرستكم أو مجتمعكم أو مؤسستكم؟"
+  },
+  "projects.book_a_trip": {
+   "en": "Book a trip",
+   "ar": "احجز رحلة"
+  },
+  "projects.get_in_touch": {
+   "en": "Get in touch",
+   "ar": "تواصلوا معي"
+  },
+  "projects.read_the_faq": {
+   "en": "Read the FAQ",
+   "ar": "اقرأ الأسئلة الشائعة"
+  },
+  "faq.macro_photography_trips_workshops": {
+   "en": "Macro photography · trips · workshops",
+   "ar": "تصوير الماكرو · الرحلات · الورش"
+  },
+  "faq.frequently_asked_questions": {
+   "en": "Frequently asked questions",
+   "ar": "الأسئلة الشائعة"
+  },
+  "faq.everything_about_maryams_work": {
+   "en": "Everything about Maryam's work, exploration trips, children's trips and educational photography workshops in the UAE. Can't find your answer?",
+   "ar": "كل ما تريد معرفته عن أعمال مريم والرحلات الاستكشافية ورحلات الأطفال والورش التعليمية للتصوير في الإمارات. لم تجد إجابتك؟"
+  },
+  "faq.ask_maryam_directly": {
+   "en": "Ask Maryam directly.",
+   "ar": "اسأل مريم مباشرة."
+  },
+  "faq.ready_to_book_a": {
+   "en": "Ready to book a trip or a workshop?",
+   "ar": "جاهز لحجز رحلة أو ورشة؟"
+  },
+  "faq.see_available_dates": {
+   "en": "See available dates",
+   "ar": "المواعيد المتاحة"
+  },
+  "faq.contact_maryam": {
+   "en": "Contact Maryam",
+   "ar": "تواصل مع مريم"
+  },
+  "contact.copy": {
+   "en": "Copy",
+   "ar": "نسخ"
+  },
+  "contact.book_a_trip_workshop": {
+   "en": "Book a trip, workshop, exhibition or print",
+   "ar": "احجز رحلة أو ورشة أو معرضاً أو مطبوعة"
+  },
+  "contact.lets_look_closer_together": {
+   "en": "Let's look closer, together.",
+   "ar": "لنقترب أكثر، معاً."
+  },
+  "contact.prints_exhibitions_exploration_trips": {
+   "en": "Prints, exhibitions, exploration trips, children's trips, educational photography workshops, commissions and media requests.",
+   "ar": "المطبوعات، المعارض، الرحلات الاستكشافية، رحلات الأطفال، الورش التعليمية للتصوير، التكليفات وطلبات الإعلام."
+  },
+  "contact.email": {
+   "en": "Email",
+   "ar": "البريد"
+  },
+  "contact.phone_whatsapp": {
+   "en": "Phone · WhatsApp",
+   "ar": "الهاتف · واتساب"
+  },
+  "contact.instagram": {
+   "en": "Instagram",
+   "ar": "إنستغرام"
+  },
+  "contact.based_in": {
+   "en": "Based in",
+   "ar": "المقر"
+  },
+  "contact.send_an_inquiry": {
+   "en": "Send an inquiry",
+   "ar": "أرسل استفساراً"
+  },
+  "contact.your_name": {
+   "en": "Your name",
+   "ar": "الاسم"
+  },
+  "contact.full_name": {
+   "en": "Full name",
+   "ar": "الاسم الكامل"
+  },
+  "contact.email_2": {
+   "en": "Email",
+   "ar": "البريد الإلكتروني"
+  },
+  "contact.what_is_it_about": {
+   "en": "What is it about?",
+   "ar": "موضوع الرسالة"
+  },
+  "contact.message": {
+   "en": "Message",
+   "ar": "الرسالة"
+  },
+  "contact.dates_location_group_size": {
+   "en": "Dates, location, group size, ages, or the photograph number you're interested in.",
+   "ar": "التواريخ، الموقع، عدد المشاركين وأعمارهم، أو رقم الصورة التي تهمّك."
+  },
+  "contact.prepare_message": {
+   "en": "Send message",
+   "ar": "إرسال الرسالة"
+  },
+  "contact.sent_title": {
+   "en": "Thank you. Your message has reached Maryam.",
+   "ar": "شكراً لك. وصلت رسالتك إلى مريم."
+  },
+  "contact.sent_text": {
+   "en": "She usually replies within two working days by email or WhatsApp.",
+   "ar": "تردّ عادةً خلال يومي عمل عبر البريد الإلكتروني أو واتساب."
+  },
+  "contact.sending": {
+   "en": "Sending…",
+   "ar": "جارٍ الإرسال…"
+  },
+  "contact.send_failed": {
+   "en": "The message could not be sent. Copy it below and email it instead.",
+   "ar": "تعذّر إرسال الرسالة. انسخها أدناه وأرسلها بالبريد الإلكتروني."
+  },
+  "contact.your_message_is_ready": {
+   "en": "Your message is ready. Copy it, or open it in your email app, and send it to {email}.",
+   "ar": "رسالتك جاهزة. انسخها أو افتحها في تطبيق البريد، وأرسلها إلى {email}."
+  },
+  "contact.copy_message": {
+   "en": "Copy message",
+   "ar": "نسخ الرسالة"
+  },
+  "contact.open_in_email": {
+   "en": "Open in email",
+   "ar": "فتح في البريد"
+  },
+  "book.yes": {
+   "en": "Yes",
+   "ar": "نعم"
+  },
+  "book.no": {
+   "en": "No",
+   "ar": "لا"
+  },
+  "book.exploration_trips_night_walks": {
+   "en": "Exploration trips · night walks · children's trips · UAE",
+   "ar": "رحلات استكشافية · جولات ليلية · رحلات أطفال · الإمارات"
+  },
+  "book.book_a_trip": {
+   "en": "Book a trip",
+   "ar": "احجز رحلتك"
+  },
+  "book.choose_a_date_in": {
+   "en": "Choose a date in the calendar, pay by bank transfer and upload your receipt. Maryam confirms every registration once the transfer is checked.",
+   "ar": "اختر موعداً من التقويم، وادفع بالتحويل البنكي، ثم ارفع الإيصال. تؤكد مريم كل تسجيل بعد التحقق من التحويل."
+  },
+  "book.availability_calendar": {
+   "en": "Availability calendar",
+   "ar": "تقويم المواعيد المتاحة"
+  },
+  "book.previous_month": {
+   "en": "Previous month",
+   "ar": "الشهر السابق"
+  },
+  "book.next_month": {
+   "en": "Next month",
+   "ar": "الشهر التالي"
+  },
+  "book.seats_available": {
+   "en": "Seats available",
+   "ar": "مقاعد متاحة"
+  },
+  "book.fully_booked": {
+   "en": "Fully booked",
+   "ar": "مكتملة"
+  },
+  "book.show_the_whole_month": {
+   "en": "Show the whole month",
+   "ar": "عرض الشهر كاملاً"
+  },
+  "book.your_trip": {
+   "en": "Your trip",
+   "ar": "رحلتك"
+  },
+  "book.choose_another_date": {
+   "en": "Choose another date",
+   "ar": "اختر موعداً آخر"
+  },
+  "book.participants": {
+   "en": "Participants",
+   "ar": "المشاركون"
+  },
+  "book.adults": {
+   "en": "Adults",
+   "ar": "البالغون"
+  },
+  "book.18_and_over": {
+   "en": "18 and over",
+   "ar": "18 سنة فأكثر"
+  },
+  "book.fewer_adults": {
+   "en": "Fewer adults",
+   "ar": "تقليل البالغين"
+  },
+  "book.more_adults": {
+   "en": "More adults",
+   "ar": "زيادة البالغين"
+  },
+  "book.children": {
+   "en": "Children",
+   "ar": "الأطفال"
+  },
+  "book.under_18": {
+   "en": "Under 18",
+   "ar": "أقل من 18 سنة"
+  },
+  "book.fewer_children": {
+   "en": "Fewer children",
+   "ar": "تقليل الأطفال"
+  },
+  "book.more_children": {
+   "en": "More children",
+   "ar": "زيادة الأطفال"
+  },
+  "book.add_the_name_of": {
+   "en": "Add the name of each participant. For every child, add their name, age and a parent's mobile number.",
+   "ar": "أضف اسم كل مشارك. ولكل طفل أضف اسمه وعمره ورقم جوال ولي الأمر."
+  },
+  "book.your_contact_details": {
+   "en": "Your contact details",
+   "ar": "بيانات التواصل"
+  },
+  "book.name": {
+   "en": "Name",
+   "ar": "الاسم"
+  },
+  "book.mobile_number": {
+   "en": "Mobile number",
+   "ar": "رقم الجوال"
+  },
+  "book.email": {
+   "en": "Email",
+   "ar": "البريد الإلكتروني"
+  },
+  "book.health_and_consent": {
+   "en": "Health and consent",
+   "ar": "الصحة والموافقات"
+  },
+  "book.do_you_or_any": {
+   "en": "Do you or any of the participants have any allergies?",
+   "ar": "هل لديك أو لدى أي من المشاركين حساسية؟"
+  },
+  "book.if_yes_please_specify": {
+   "en": "If yes, please specify",
+   "ar": "إذا كانت الإجابة نعم، يرجى التوضيح"
+  },
+  "book.i_agree_to_appear": {
+   "en": "I agree to appear in photos or videos shared on @macrobymaryam social media.",
+   "ar": "أوافق على الظهور في الصور أو الفيديوهات المنشورة على حسابات ‎@macrobymaryam‎."
+  },
+  "book.pay_by_bank_transfer": {
+   "en": "Pay by bank transfer",
+   "ar": "الدفع بالتحويل البنكي"
+  },
+  "book.total_to_transfer": {
+   "en": "Total to transfer",
+   "ar": "المبلغ المطلوب تحويله"
+  },
+  "book.upload_payment_receipt": {
+   "en": "Upload payment receipt",
+   "ar": "رفع إيصال الدفع"
+  },
+  "book.choose_the_receipt_file": {
+   "en": "Choose the receipt file",
+   "ar": "اختر ملف الإيصال"
+  },
+  "book.image_or_pdf_up": {
+   "en": "Image or PDF, up to 10 MB",
+   "ar": "صورة أو PDF بحجم أقصاه 10 ميغابايت"
+  },
+  "book.submit_registration": {
+   "en": "Submit registration",
+   "ar": "إرسال التسجيل"
+  },
+  "book.your_details_and_receipt": {
+   "en": "Your details and receipt are used only to manage this booking and are visible only to Maryam.",
+   "ar": "تُستخدم بياناتك وإيصالك لإدارة هذا الحجز فقط، ولا يطّلع عليها سوى مريم."
+  },
+  "book.registration_received": {
+   "en": "Registration received",
+   "ar": "تم استلام التسجيل"
+  },
+  "book.thank_you_see_you": {
+   "en": "Thank you. See you in the field.",
+   "ar": "شكراً لك. نلتقي في الميدان."
+  },
+  "book.your_reference": {
+   "en": "Your reference",
+   "ar": "رقم المرجع"
+  },
+  "book.maryam_will_confirm_your": {
+   "en": "Maryam will confirm your place by WhatsApp or email once the transfer is checked.",
+   "ar": "ستؤكد مريم مكانك عبر واتساب أو البريد الإلكتروني بعد التحقق من التحويل."
+  },
+  "book.book_another_trip": {
+   "en": "Book another trip",
+   "ar": "احجز رحلة أخرى"
+  }
+ },
+ "nav": {
+  "index": {
+   "en": "Home",
+   "ar": "الرئيسية",
+   "menu": true
+  },
+  "about": {
+   "en": "About Maryam",
+   "ar": "عن مريم",
+   "menu": true
+  },
+  "gallery": {
+   "en": "Gallery",
+   "ar": "المعرض",
+   "menu": true
+  },
+  "projects": {
+   "en": "Projects",
+   "ar": "المشاريع",
+   "menu": true
+  },
+  "book": {
+   "en": "Book a trip",
+   "ar": "احجز رحلة",
+   "menu": true
+  },
+  "faq": {
+   "en": "FAQ",
+   "ar": "الأسئلة الشائعة",
+   "menu": true
+  },
+  "contact": {
+   "en": "Contact",
+   "ar": "تواصل",
+   "menu": true
+  }
+ },
+ "layout": {
+  "hero": "hero-tiger",
+  "home_works": [
+   "jumper-eyes",
+   "cuckoo-wasp",
+   "mantis",
+   "lacewing",
+   "chrysalis"
+  ],
+  "home_night": "bts-night",
+  "home_faq": [
+   "q6",
+   "q7",
+   "q5"
+  ],
+  "menu_about": "bts-portrait",
+  "menu_gallery": "jumper-eyes",
+  "menu_projects": "bts-night",
+  "about_portrait": "bts-portrait",
+  "about_story": "bts-field",
+  "about_strip": [
+   "bts-crouch",
+   "bts-screen",
+   "bts-hat",
+   "bts-exhibit"
+  ]
+ },
+ "media": {
+  "hero-tiger": {
+   "src": "img/plain-tiger-butterfly-macro-uae.jpg",
+   "thumb": "img/thumbs/plain-tiger-butterfly-macro-uae.jpg",
+   "w": 2200,
+   "h": 1375,
+   "tw": 900,
+   "th": 563,
+   "alt_en": "Plain tiger butterfly (Danaus chrysippus) resting on a leafy stem, macro photograph by Emirati photographer Maryam Aalali in the UAE",
+   "alt_ar": "فراشة النمر على غصن أخضر، صورة ماكرو للمصورة الإماراتية مريم آل علي في دولة الإمارات"
+  },
+  "jumper-eyes": {
+   "src": "img/jumping-spider-eyes-macro-uae.jpg",
+   "thumb": "img/thumbs/jumping-spider-eyes-macro-uae.jpg",
+   "w": 1397,
+   "h": 1397,
+   "tw": 900,
+   "th": 900,
+   "alt_en": "A jumping spider's large front eyes in extreme close-up, macro photography of UAE biodiversity by Maryam Aalali",
+   "alt_ar": "عيون العنكبوت القافز الأمامية عن قرب شديد، تصوير ماكرو للتنوع البيولوجي في الإمارات بعدسة مريم آل علي"
+  },
+  "cuckoo-wasp": {
+   "src": "img/cuckoo-wasp-macro-uae.jpg",
+   "thumb": "img/thumbs/cuckoo-wasp-macro-uae.jpg",
+   "w": 842,
+   "h": 1280,
+   "tw": 592,
+   "th": 900,
+   "alt_en": "Metallic green cuckoo wasp on tree bark, photographed in the UAE by Emirati macro photographer Maryam Aalali",
+   "alt_ar": "دبور الوقواق بلونه الأخضر المعدني على لحاء شجرة، صوّرته مصورة الماكرو الإماراتية مريم آل علي في الإمارات"
+  },
+  "pierrot": {
+   "src": "img/pierrot-butterfly-macro-uae.jpg",
+   "thumb": "img/thumbs/pierrot-butterfly-macro-uae.jpg",
+   "w": 1280,
+   "h": 854,
+   "tw": 900,
+   "th": 600,
+   "alt_en": "Pierrot butterfly with striped wings on a dry seed head, macro documentation of UAE insects by Maryam Aalali",
+   "alt_ar": "فراشة البييرو بأجنحتها المخططة على نبتة جافة، توثيق ماكرو لحشرات الإمارات بعدسة مريم آل علي"
+  },
+  "lacewing": {
+   "src": "img/green-lacewing-macro-uae.jpg",
+   "thumb": "img/thumbs/green-lacewing-macro-uae.jpg",
+   "w": 1280,
+   "h": 1024,
+   "tw": 900,
+   "th": 720,
+   "alt_en": "Green lacewing with transparent veined wings, a beneficial insect photographed in the UAE by Maryam Aalali",
+   "alt_ar": "أسد المنّ الأخضر بأجنحته الشفافة، حشرة نافعة من بيئة الإمارات بعدسة مريم آل علي"
+  },
+  "mantis": {
+   "src": "img/conehead-mantis-macro-uae.jpg",
+   "thumb": "img/thumbs/conehead-mantis-macro-uae.jpg",
+   "w": 1800,
+   "h": 1125,
+   "tw": 900,
+   "th": 563,
+   "alt_en": "Conehead mantis at night with raised forelegs, UAE wildlife macro photograph by Maryam Aalali",
+   "alt_ar": "فرس النبي المخروطي ليلاً رافعاً قائمتيه الأماميتين، صورة ماكرو للحياة البرية في الإمارات بعدسة مريم آل علي"
+  },
+  "chrysalis": {
+   "src": "img/butterfly-chrysalis-macro-uae.jpg",
+   "thumb": "img/thumbs/butterfly-chrysalis-macro-uae.jpg",
+   "w": 853,
+   "h": 1280,
+   "tw": 600,
+   "th": 900,
+   "alt_en": "Butterfly chrysalis hanging from a twig, documenting the butterfly life cycle in the UAE, by Maryam Aalali",
+   "alt_ar": "خادرة فراشة معلقة على غصن، توثيق لدورة حياة الفراشات في الإمارات بعدسة مريم آل علي"
+  },
+  "pierid": {
+   "src": "img/pierid-butterfly-macro-uae.jpg",
+   "thumb": "img/thumbs/pierid-butterfly-macro-uae.jpg",
+   "w": 1800,
+   "h": 1200,
+   "tw": 900,
+   "th": 600,
+   "alt_en": "Pierid butterfly with pale green eyes on a grass seed head, macro photograph from the UAE by Maryam Aalali",
+   "alt_ar": "فراشة صفراء بعيون خضراء فاتحة على سنبلة عشب، صورة ماكرو من الإمارات بعدسة مريم آل علي"
+  },
+  "honeybee-feed": {
+   "src": "img/honeybee-feeding-macro-uae.jpg",
+   "thumb": "img/thumbs/honeybee-feeding-macro-uae.jpg",
+   "w": 863,
+   "h": 1099,
+   "tw": 707,
+   "th": 900,
+   "alt_en": "Honeybee feeding with its tongue extended, close-up macro of bees in the UAE by Maryam Aalali",
+   "alt_ar": "نحلة عسل تتغذى ولسانها ممدود، صورة ماكرو قريبة للنحل في الإمارات بعدسة مريم آل علي"
+  },
+  "jumper-leaf": {
+   "src": "img/jumping-spider-leaf-macro-uae.jpg",
+   "thumb": "img/thumbs/jumping-spider-leaf-macro-uae.jpg",
+   "w": 796,
+   "h": 1280,
+   "tw": 560,
+   "th": 900,
+   "alt_en": "Small jumping spider peeking from behind a green stem, macro photograph by Emirati photographer Maryam Aalali",
+   "alt_ar": "عنكبوت قافز صغير يطل من خلف ساق خضراء، صورة ماكرو للمصورة الإماراتية مريم آل علي"
+  },
+  "grasshopper": {
+   "src": "img/grasshopper-macro-uae.jpg",
+   "thumb": "img/thumbs/grasshopper-macro-uae.jpg",
+   "w": 1800,
+   "h": 1289,
+   "tw": 900,
+   "th": 645,
+   "alt_en": "Front view of a grasshopper's face and compound eyes, macro insect photography in the UAE by Maryam Aalali",
+   "alt_ar": "وجه جندب وعيونه المركبة من الأمام، تصوير ماكرو للحشرات في الإمارات بعدسة مريم آل علي"
+  },
+  "sand-wasp": {
+   "src": "img/sand-wasp-macro-uae.jpg",
+   "thumb": "img/thumbs/sand-wasp-macro-uae.jpg",
+   "w": 1280,
+   "h": 960,
+   "tw": 900,
+   "th": 675,
+   "alt_en": "Sand wasp digging its burrow in sand, documenting insect behaviour in the UAE, by Maryam Aalali",
+   "alt_ar": "دبور الرمل يحفر جحره في الرمال، توثيق لسلوك الحشرات في الإمارات بعدسة مريم آل علي"
+  },
+  "moth-fly": {
+   "src": "img/moth-fly-macro-uae.jpg",
+   "thumb": "img/thumbs/moth-fly-macro-uae.jpg",
+   "w": 1429,
+   "h": 1429,
+   "tw": 900,
+   "th": 900,
+   "alt_en": "Moth fly with fringed, feather-like wings seen from above, macro photograph by Maryam Aalali",
+   "alt_ar": "ذبابة العُث بأجنحتها الريشية من الأعلى، صورة ماكرو بعدسة مريم آل علي"
+  },
+  "swallowtail": {
+   "src": "img/swallowtail-wing-scales-macro.jpg",
+   "thumb": "img/thumbs/swallowtail-wing-scales-macro.jpg",
+   "w": 1041,
+   "h": 1561,
+   "tw": 600,
+   "th": 900,
+   "alt_en": "Swallowtail butterfly wing scales in extreme macro, showing colour patterns invisible to the naked eye, by Maryam Aalali",
+   "alt_ar": "حراشف جناح فراشة ذيل السنونو بتكبير شديد تكشف ألواناً لا تراها العين المجردة، بعدسة مريم آل علي"
+  },
+  "lynx-spider": {
+   "src": "img/lynx-spider-macro-uae.jpg",
+   "thumb": "img/thumbs/lynx-spider-macro-uae.jpg",
+   "w": 1002,
+   "h": 668,
+   "tw": 900,
+   "th": 600,
+   "alt_en": "Green lynx spider on dry flowers, spider macro photography from the UAE by Maryam Aalali",
+   "alt_ar": "عنكبوت الوشق الأخضر على أزهار جافة، تصوير ماكرو للعناكب في الإمارات بعدسة مريم آل علي"
+  },
+  "digger-bee": {
+   "src": "img/solitary-bee-macro-uae.jpg",
+   "thumb": "img/thumbs/solitary-bee-macro-uae.jpg",
+   "w": 820,
+   "h": 547,
+   "tw": 820,
+   "th": 547,
+   "alt_en": "Solitary bee with green eyes resting on a stem, bee macro photograph from the UAE by Maryam Aalali",
+   "alt_ar": "نحلة انفرادية بعيون خضراء تستريح على ساق نبتة، صورة ماكرو للنحل في الإمارات بعدسة مريم آل علي"
+  },
+  "antlion": {
+   "src": "img/antlion-macro-uae.jpg",
+   "thumb": "img/thumbs/antlion-macro-uae.jpg",
+   "w": 896,
+   "h": 572,
+   "tw": 896,
+   "th": 572,
+   "alt_en": "Antlion with clubbed antennae perched on a stem, macro photograph by Emirati photographer Maryam Aalali",
+   "alt_ar": "أسد النمل بقرون استشعار معقوفة على ساق نبتة، صورة ماكرو للمصورة الإماراتية مريم آل علي"
+  },
+  "honeybee": {
+   "src": "img/honeybee-comb-macro-uae.jpg",
+   "thumb": "img/thumbs/honeybee-comb-macro-uae.jpg",
+   "w": 1013,
+   "h": 1800,
+   "tw": 506,
+   "th": 900,
+   "alt_en": "Honeybee standing on the honeycomb, from Maryam Aalali's bee documentation series in the UAE",
+   "alt_ar": "نحلة عسل على أقراص الشمع، من سلسلة توثيق النحل للمصورة مريم آل علي في الإمارات"
+  },
+  "blue-wing": {
+   "src": "img/butterfly-wing-scales-macro.jpg",
+   "thumb": "img/thumbs/butterfly-wing-scales-macro.jpg",
+   "w": 445,
+   "h": 615,
+   "tw": 445,
+   "th": 615,
+   "alt_en": "Iridescent blue butterfly wing scales in macro, by Maryam Aalali",
+   "alt_ar": "حراشف جناح فراشة زرقاء متلألئة بتصوير الماكرو، بعدسة مريم آل علي"
+  },
+  "comb": {
+   "src": "img/honeybees-hive-macro-uae.jpg",
+   "thumb": "img/thumbs/honeybees-hive-macro-uae.jpg",
+   "w": 387,
+   "h": 688,
+   "tw": 387,
+   "th": 688,
+   "alt_en": "Two honeybees working on the comb cells, macro photograph from Maryam Aalali's bee series",
+   "alt_ar": "نحلتان تعملان على خلايا القرص، صورة ماكرو من سلسلة النحل لمريم آل علي"
+  },
+  "bts-portrait": {
+   "src": "img/maryam-aalali-emirati-macro-photographer.jpg",
+   "thumb": "img/thumbs/maryam-aalali-emirati-macro-photographer.jpg",
+   "w": 854,
+   "h": 1280,
+   "tw": 600,
+   "th": 900,
+   "alt_en": "Maryam Aalali, Emirati macro photographer, smiling as she checks her camera and flash diffuser in the field",
+   "alt_ar": "المصورة الإماراتية مريم آل علي تبتسم وهي تراجع الكاميرا وموزّع الفلاش في الميدان"
+  },
+  "bts-walk": {
+   "src": "img/maryam-aalali-exploration-trip-uae.jpg",
+   "thumb": "img/thumbs/maryam-aalali-exploration-trip-uae.jpg",
+   "w": 1280,
+   "h": 854,
+   "tw": 900,
+   "th": 600,
+   "alt_en": "Maryam Aalali talking with a participant during an exploration trip in the UAE countryside",
+   "alt_ar": "مريم آل علي تتحدث مع إحدى المشاركات خلال رحلة استكشافية في طبيعة الإمارات"
+  },
+  "bts-night": {
+   "src": "img/night-exploration-trip-insects-uae.jpg",
+   "thumb": "img/thumbs/night-exploration-trip-insects-uae.jpg",
+   "w": 1280,
+   "h": 854,
+   "tw": 900,
+   "th": 600,
+   "alt_en": "Night exploration trip in the UAE: Maryam Aalali photographs insects in the grass while participants hold torches",
+   "alt_ar": "رحلة استكشافية ليلية في الإمارات: مريم آل علي تصوّر الحشرات بين الأعشاب والمشاركون يحملون المصابيح"
+  },
+  "bts-prints": {
+   "src": "img/outdoor-macro-photography-exhibition-uae.jpg",
+   "thumb": "img/thumbs/outdoor-macro-photography-exhibition-uae.jpg",
+   "w": 1280,
+   "h": 854,
+   "tw": 900,
+   "th": 600,
+   "alt_en": "Macro prints of a jumping spider displayed on wooden easels at an outdoor exhibition in the UAE",
+   "alt_ar": "مطبوعات ماكرو لعنكبوت قافز على حوامل خشبية في معرض خارجي في الإمارات"
+  },
+  "bts-crouch": {
+   "src": "img/maryam-aalali-macro-fieldwork-uae.jpg",
+   "thumb": "img/thumbs/maryam-aalali-macro-fieldwork-uae.jpg",
+   "w": 832,
+   "h": 1248,
+   "tw": 600,
+   "th": 900,
+   "alt_en": "Maryam Aalali crouching at ground level to photograph insects, documenting local UAE biodiversity",
+   "alt_ar": "مريم آل علي تنحني قرب الأرض لتصوير الحشرات وتوثيق التنوع البيولوجي المحلي في الإمارات"
+  },
+  "bts-screen": {
+   "src": "img/macro-photography-session-camera.jpg",
+   "thumb": "img/thumbs/macro-photography-session-camera.jpg",
+   "w": 832,
+   "h": 1248,
+   "tw": 600,
+   "th": 900,
+   "alt_en": "Camera screen and flash trigger during a macro photography session in the field",
+   "alt_ar": "شاشة الكاميرا ومشغّل الفلاش خلال جلسة تصوير ماكرو في الميدان"
+  },
+  "bts-field": {
+   "src": "img/maryam-aalali-documenting-uae-biodiversity.jpg",
+   "thumb": "img/thumbs/maryam-aalali-documenting-uae-biodiversity.jpg",
+   "w": 804,
+   "h": 1252,
+   "tw": 578,
+   "th": 900,
+   "alt_en": "Maryam Aalali walking through tall grass searching for insects to document in the UAE",
+   "alt_ar": "مريم آل علي تسير بين الأعشاب الطويلة بحثاً عن حشرات لتوثيقها في الإمارات"
+  },
+  "bts-group": {
+   "src": "img/exploration-trip-group-uae.jpg",
+   "thumb": "img/thumbs/exploration-trip-group-uae.jpg",
+   "w": 768,
+   "h": 513,
+   "tw": 768,
+   "th": 513,
+   "alt_en": "Participants observing shrubs for insects on a guided exploration trip in the UAE",
+   "alt_ar": "مشاركون يراقبون الشجيرات بحثاً عن الحشرات في رحلة استكشافية بإرشاد في الإمارات"
+  },
+  "bts-forest": {
+   "src": "img/woodland-exploration-trip-uae.jpg",
+   "thumb": "img/thumbs/woodland-exploration-trip-uae.jpg",
+   "w": 768,
+   "h": 513,
+   "tw": 768,
+   "th": 513,
+   "alt_en": "Small group on a guided exploration trip through a UAE woodland at dusk",
+   "alt_ar": "مجموعة صغيرة في رحلة استكشافية بإرشاد عبر غابة في الإمارات عند الغروب"
+  },
+  "bts-hat": {
+   "src": "img/nature-observation-exploration-trip.jpg",
+   "thumb": "img/thumbs/nature-observation-exploration-trip.jpg",
+   "w": 427,
+   "h": 640,
+   "tw": 427,
+   "th": 640,
+   "alt_en": "Participant examining leaves up close during a nature exploration trip",
+   "alt_ar": "مشارك يتأمل الأوراق عن قرب خلال رحلة استكشافية في الطبيعة"
+  },
+  "bts-exhibit": {
+   "src": "img/maryam-aalali-macro-prints-exhibition-uae.jpg",
+   "thumb": "img/thumbs/maryam-aalali-macro-prints-exhibition-uae.jpg",
+   "w": 1013,
+   "h": 1800,
+   "tw": 506,
+   "th": 900,
+   "alt_en": "Maryam Aalali with her macro photography prints at an outdoor exhibition in the UAE",
+   "alt_ar": "مريم آل علي مع مطبوعات صور الماكرو في معرض خارجي في الإمارات"
+  },
+  "kids-loupe": {
+   "src": "img/children-nature-trip-magnifiers-uae.jpg",
+   "thumb": "img/thumbs/children-nature-trip-magnifiers-uae.jpg",
+   "w": 516,
+   "h": 973,
+   "tw": 477,
+   "th": 900,
+   "alt_en": "Children using magnifying glasses to explore a desert plant on a children's nature trip in the UAE",
+   "alt_ar": "أطفال يستكشفون نبتة صحراوية بالعدسات المكبّرة في رحلة أطفال تعليمية في الإمارات"
+  }
+ },
+ "gallery": [
+  {
+   "media": "jumper-eyes",
+   "cat": "spiders",
+   "name_en": "Jumping spider",
+   "name_ar": "عنكبوت قافز",
+   "taxon": "Salticidae",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "cuckoo-wasp",
+   "cat": "bees",
+   "name_en": "Cuckoo wasp",
+   "name_ar": "دبور الوقواق",
+   "taxon": "Chrysididae",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "pierrot",
+   "cat": "butterflies",
+   "name_en": "Pierrot butterfly",
+   "name_ar": "فراشة البييرو",
+   "taxon": "Lycaenidae",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "lacewing",
+   "cat": "other",
+   "name_en": "Green lacewing",
+   "name_ar": "أسد المنّ الأخضر",
+   "taxon": "Chrysopidae",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "mantis",
+   "cat": "other",
+   "name_en": "Conehead mantis",
+   "name_ar": "فرس النبي المخروطي",
+   "taxon": "Empusidae",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "chrysalis",
+   "cat": "butterflies",
+   "name_en": "Chrysalis",
+   "name_ar": "خادرة فراشة",
+   "taxon": "Lepidoptera",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "pierid",
+   "cat": "butterflies",
+   "name_en": "Pierid butterfly",
+   "name_ar": "فراشة صفراء",
+   "taxon": "Pieridae",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "honeybee-feed",
+   "cat": "bees",
+   "name_en": "Honeybee feeding",
+   "name_ar": "نحلة عسل تتغذى",
+   "taxon": "Apis",
+   "italic": true,
+   "visible": true
+  },
+  {
+   "media": "jumper-leaf",
+   "cat": "spiders",
+   "name_en": "Jumping spider",
+   "name_ar": "عنكبوت قافز",
+   "taxon": "Salticidae",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "grasshopper",
+   "cat": "other",
+   "name_en": "Grasshopper",
+   "name_ar": "جندب",
+   "taxon": "Orthoptera",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "hero-tiger",
+   "cat": "butterflies",
+   "name_en": "Plain tiger",
+   "name_ar": "فراشة النمر",
+   "taxon": "Danaus chrysippus",
+   "italic": true,
+   "visible": true
+  },
+  {
+   "media": "sand-wasp",
+   "cat": "bees",
+   "name_en": "Sand wasp",
+   "name_ar": "دبور الرمل",
+   "taxon": "Hymenoptera",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "moth-fly",
+   "cat": "other",
+   "name_en": "Moth fly",
+   "name_ar": "ذبابة العُث",
+   "taxon": "Psychodidae",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "swallowtail",
+   "cat": "butterflies",
+   "name_en": "Swallowtail wing scales",
+   "name_ar": "حراشف جناح ذيل السنونو",
+   "taxon": "Papilionidae",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "lynx-spider",
+   "cat": "spiders",
+   "name_en": "Lynx spider",
+   "name_ar": "عنكبوت الوشق",
+   "taxon": "Oxyopidae",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "digger-bee",
+   "cat": "bees",
+   "name_en": "Solitary bee at rest",
+   "name_ar": "نحلة انفرادية تستريح",
+   "taxon": "Apidae",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "antlion",
+   "cat": "other",
+   "name_en": "Antlion",
+   "name_ar": "أسد النمل",
+   "taxon": "Myrmeleontidae",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "honeybee",
+   "cat": "bees",
+   "name_en": "Honeybee on the comb",
+   "name_ar": "نحلة على القرص",
+   "taxon": "Apis",
+   "italic": true,
+   "visible": true
+  },
+  {
+   "media": "blue-wing",
+   "cat": "butterflies",
+   "name_en": "Wing scales",
+   "name_ar": "حراشف الجناح",
+   "taxon": "Lepidoptera",
+   "italic": false,
+   "visible": true
+  },
+  {
+   "media": "comb",
+   "cat": "bees",
+   "name_en": "Honeybees at work",
+   "name_ar": "نحل في الخلية",
+   "taxon": "Apis",
+   "italic": true,
+   "visible": true
+  }
+ ],
+ "gallery_cats": [
+  {
+   "id": "butterflies",
+   "en": "Butterflies & moths",
+   "ar": "الفراشات",
+   "desc_en": "Wings, scales and a chrysalis",
+   "desc_ar": "أجنحة وحراشف وخادرة"
+  },
+  {
+   "id": "bees",
+   "en": "Bees & wasps",
+   "ar": "النحل والدبابير",
+   "desc_en": "Honeybees, solitary bees, wasps",
+   "desc_ar": "نحل العسل والنحل الانفرادي والدبابير"
+  },
+  {
+   "id": "spiders",
+   "en": "Spiders",
+   "ar": "العناكب",
+   "desc_en": "Jumping and lynx spiders",
+   "desc_ar": "العناكب القافزة وعناكب الوشق"
+  },
+  {
+   "id": "other",
+   "en": "Other insects",
+   "ar": "حشرات أخرى",
+   "desc_en": "Mantis, lacewing, antlion and more",
+   "desc_ar": "فرس النبي وأسد المن وأسد النمل"
+  }
+ ],
+ "projects": [
+  {
+   "id": "documentation",
+   "visible": true,
+   "title_en": "Macro documentation of UAE biodiversity",
+   "title_ar": "توثيق التنوع البيولوجي في الإمارات",
+   "short_en": "A growing visual record of local species.",
+   "short_ar": "سجل بصري متنامٍ للكائنات المحلية.",
+   "thumb": "pierid",
+   "eyebrow_en": "Photographic series",
+   "eyebrow_ar": "سلسلة تصوير",
+   "body_en": "A growing photographic record of the insects, spiders and other small creatures that live across the UAE, from garden plants to desert scrub. Each image shows a species in its own habitat, at a scale the eye usually misses. This local documentation turns the country's biodiversity into a visual archive anyone can explore.",
+   "body_ar": "سجل فوتوغرافي متنامٍ للحشرات والعناكب والكائنات الصغيرة التي تعيش في أنحاء الإمارات، من نباتات الحدائق إلى شجيرات الصحراء. كل صورة تُظهر الكائن في بيئته الطبيعية، وبمقياس لا تلحظه العين عادةً. هذا التوثيق المحلي يحوّل التنوع البيولوجي في الدولة إلى أرشيف بصري متاح للجميع.",
+   "tags": [
+    {
+     "en": "Field photography",
+     "ar": "تصوير ميداني"
+    },
+    {
+     "en": "Species records",
+     "ar": "سجلات الكائنات"
+    }
+   ],
+   "images": [
+    "mantis",
+    "pierid",
+    "lynx-spider"
+   ],
+   "link_text_en": "See the gallery",
+   "link_text_ar": "شاهد المعرض",
+   "link_href": "gallery.html"
+  },
+  {
+   "id": "bees",
+   "visible": true,
+   "title_en": "Documenting the beauty of bees",
+   "title_ar": "توثيق جمال عالم النحل",
+   "short_en": "Honeybees and solitary bees, up close.",
+   "short_ar": "نحل العسل والنحل الانفرادي عن قرب.",
+   "thumb": "honeybee-feed",
+   "eyebrow_en": "Photographic series",
+   "eyebrow_ar": "سلسلة تصوير",
+   "body_en": "A close study of bees: honeybees at work on the comb and feeding, and solitary bees resting on a stem. The series shows the hairs, eyes, tongues and wings that make bees such capable pollinators.",
+   "body_ar": "دراسة قريبة لعالم النحل: نحل العسل يعمل على الأقراص ويتغذى، ونحل انفرادي يستريح على ساق نبتة. تكشف السلسلة الشعيرات والعيون والألسنة والأجنحة التي تجعل النحل ملقّحاً بهذه البراعة.",
+   "tags": [
+    {
+     "en": "Honeybees",
+     "ar": "نحل العسل"
+    },
+    {
+     "en": "Solitary bees",
+     "ar": "النحل الانفرادي"
+    }
+   ],
+   "images": [
+    "digger-bee",
+    "honeybee-feed",
+    "honeybee"
+   ],
+   "link_text_en": "Bees & wasps in the gallery",
+   "link_text_ar": "النحل والدبابير في المعرض",
+   "link_href": "gallery.html#bees"
+  },
+  {
+   "id": "trips",
+   "visible": true,
+   "title_en": "Exploration trips",
+   "title_ar": "رحلات استكشافية في عالم الماكرو",
+   "short_en": "Guided day and night walks for small groups.",
+   "short_ar": "جولات نهارية وليلية لمجموعات صغيرة.",
+   "thumb": "bts-forest",
+   "eyebrow_en": "Guided experiences",
+   "eyebrow_ar": "تجارب بإرشاد",
+   "body_en": "Small-group exploration trips where participants learn to find, observe and photograph tiny life. Day trips focus on habitat and patience; night trips use torches and diffused flash to meet the species that only appear after dark.",
+   "body_ar": "رحلات استكشافية لمجموعات صغيرة يتعلّم فيها المشاركون كيف يجدون الكائنات الصغيرة ويراقبونها ويصوّرونها. تركّز الرحلات النهارية على البيئة والصبر، وتستعين الرحلات الليلية بالمصابيح والفلاش الموزّع للتعرّف على كائنات لا تظهر إلا بعد حلول الظلام.",
+   "tags": [
+    {
+     "en": "Day trips",
+     "ar": "رحلات نهارية"
+    },
+    {
+     "en": "Night trips",
+     "ar": "رحلات ليلية"
+    },
+    {
+     "en": "Small groups",
+     "ar": "مجموعات صغيرة"
+    }
+   ],
+   "images": [
+    "bts-forest",
+    "bts-walk",
+    "bts-group"
+   ],
+   "link_text_en": "See dates and book",
+   "link_text_ar": "المواعيد والحجز",
+   "link_href": "book.html"
+  },
+  {
+   "id": "kids",
+   "visible": true,
+   "title_en": "Children's trips & workshops",
+   "title_ar": "رحلات وورش تعليمية للأطفال",
+   "short_en": "Magnifiers, prints and first discoveries.",
+   "short_ar": "عدسات مكبّرة ومطبوعات واكتشافات أولى.",
+   "thumb": "kids-loupe",
+   "eyebrow_en": "Education",
+   "eyebrow_ar": "تعليم",
+   "body_en": "Children's trips and educational workshops that introduce young explorers to the small world around them, with magnifying glasses, printed macro photographs and simple field observation. Older groups move on to the basics of photographing insects with care. The aim is curiosity, and respect for the creatures we usually overlook.",
+   "body_ar": "رحلات أطفال وورش تعليمية تعرّف المستكشفين الصغار بالعالم الصغير من حولهم، باستخدام العدسات المكبّرة وصور الماكرو المطبوعة والملاحظة الميدانية البسيطة، وتنتقل المجموعات الأكبر سناً إلى أساسيات تصوير الحشرات بعناية. الهدف هو إثارة الفضول، وغرس الاحترام لكائنات نمرّ بها عادةً دون أن نراها.",
+   "tags": [
+    {
+     "en": "Schools",
+     "ar": "المدارس"
+    },
+    {
+     "en": "Families",
+     "ar": "العائلات"
+    },
+    {
+     "en": "Photography basics",
+     "ar": "أساسيات التصوير"
+    }
+   ],
+   "images": [
+    "kids-loupe",
+    "bts-crouch"
+   ],
+   "link_text_en": "Book a children's trip",
+   "link_text_ar": "احجز رحلة للأطفال",
+   "link_href": "book.html"
+  },
+  {
+   "id": "exhibitions",
+   "visible": true,
+   "title_en": "Unseen beauty exhibitions",
+   "title_ar": "معارض جمال العالم الصغير",
+   "short_en": "Prints shown outdoors, where the subjects live.",
+   "short_ar": "مطبوعات تُعرض في الطبيعة حيث تعيش الكائنات.",
+   "thumb": "bts-prints",
+   "eyebrow_en": "Exhibitions",
+   "eyebrow_ar": "معارض",
+   "body_en": "Macro prints displayed outdoors, in the same landscapes where the subjects were found. Visitors see the detail up close, then start looking for it in the plants around them.",
+   "body_ar": "صور ماكرو مطبوعة تُعرض في الهواء الطلق، في البيئات نفسها التي وُجدت فيها الكائنات. يرى الزائر التفاصيل عن قرب، ثم يبدأ بالبحث عنها في النباتات من حوله.",
+   "tags": [
+    {
+     "en": "Outdoor displays",
+     "ar": "عرض خارجي"
+    },
+    {
+     "en": "Fine prints",
+     "ar": "مطبوعات فنية"
+    }
+   ],
+   "images": [
+    "bts-prints",
+    "bts-exhibit",
+    "blue-wing"
+   ],
+   "link_text_en": "Plan an exhibition",
+   "link_text_ar": "خطّط لمعرض",
+   "link_href": "contact.html"
+  }
+ ],
+ "practice": [
+  {
+   "href": "projects.html#documentation",
+   "title_en": "Documentation",
+   "title_ar": "التوثيق",
+   "text_en": "Photographing UAE species in their own habitat to build a visual record of local biodiversity.",
+   "text_ar": "تصوير الكائنات في بيئتها الطبيعية لبناء سجل بصري للتنوع البيولوجي المحلي."
+  },
+  {
+   "href": "projects.html#trips",
+   "title_en": "Exploration trips",
+   "title_ar": "الرحلات الاستكشافية",
+   "text_en": "Guided day and night walks into the macro world for small groups.",
+   "text_ar": "جولات نهارية وليلية بإرشاد لمجموعات صغيرة في عالم الماكرو."
+  },
+  {
+   "href": "projects.html#kids",
+   "title_en": "Children's trips & workshops",
+   "title_ar": "رحلات وورش الأطفال",
+   "text_en": "Educational sessions that turn curiosity into care for nature.",
+   "text_ar": "جلسات تعليمية تحوّل الفضول إلى اهتمام بالطبيعة."
+  },
+  {
+   "href": "projects.html#exhibitions",
+   "title_en": "Exhibitions & prints",
+   "title_ar": "المعارض والمطبوعات",
+   "text_en": "Fine prints and outdoor displays of the unseen details of UAE nature.",
+   "text_ar": "مطبوعات فنية ومعارض خارجية تكشف تفاصيل الطبيعة الإماراتية الخفية."
+  }
+ ],
+ "faq": [
+  {
+   "group_en": "About Maryam and macro photography",
+   "group_ar": "عن مريم وتصوير الماكرو",
+   "q_en": "Who is Maryam Aalali?",
+   "q_ar": "من هي مريم آل علي؟",
+   "a_en": "Maryam Aalali is a talented Emirati macro photographer who documents the biodiversity of the UAE. She photographs insects, spiders and other small creatures in their own habitat, and shares that work through exhibitions, exploration trips and educational workshops.",
+   "a_ar": "مريم آل علي مصورة إماراتية موهوبة متخصصة في تصوير الماكرو، توثّق التنوع البيولوجي في دولة الإمارات. تصوّر الحشرات والعناكب والكائنات الصغيرة في بيئتها الطبيعية، وتشارك أعمالها من خلال المعارض والرحلات الاستكشافية والورش التعليمية.",
+   "visible": true,
+   "id": "q1"
+  },
+  {
+   "group_en": "About Maryam and macro photography",
+   "group_ar": "عن مريم وتصوير الماكرو",
+   "q_en": "What is macro photography?",
+   "q_ar": "ما هو تصوير الماكرو؟",
+   "a_en": "Macro photography captures very small subjects at life size or larger, so details the eye cannot see become visible: the scales on a butterfly wing, the eyes of a jumping spider, the hairs on a bee.",
+   "a_ar": "تصوير الماكرو هو تصوير الأشياء الصغيرة جداً بحجمها الحقيقي أو أكبر، لتظهر تفاصيل لا تراها العين المجردة: حراشف جناح الفراشة، وعيون العنكبوت القافز، وشعيرات النحلة.",
+   "visible": true,
+   "id": "q2"
+  },
+  {
+   "group_en": "About Maryam and macro photography",
+   "group_ar": "عن مريم وتصوير الماكرو",
+   "q_en": "Which insects and creatures does Maryam photograph in the UAE?",
+   "q_ar": "ما الحشرات والكائنات التي تصوّرها مريم في الإمارات؟",
+   "a_en": "Her gallery includes butterflies and moths, honeybees and solitary bees, wasps, jumping and lynx spiders, mantises, lacewings, grasshoppers and antlions, all photographed in the UAE.",
+   "a_ar": "يضم معرضها الفراشات والعث، ونحل العسل والنحل الانفرادي، والدبابير، والعناكب القافزة وعناكب الوشق، وفرس النبي، وأسد المنّ، والجنادب، وأسد النمل، وجميعها مصوّرة في دولة الإمارات.",
+   "visible": true,
+   "id": "q3"
+  },
+  {
+   "group_en": "About Maryam and macro photography",
+   "group_ar": "عن مريم وتصوير الماكرو",
+   "q_en": "Why does local documentation of biodiversity matter?",
+   "q_ar": "لماذا يهم التوثيق المحلي للتنوع البيولوجي؟",
+   "a_en": "Small creatures pollinate plants, recycle nutrients and feed other wildlife, yet they are rarely noticed or recorded. Documenting them locally builds a visual record of UAE nature and helps people value what lives around them.",
+   "a_ar": "تلقّح الكائنات الصغيرة النباتات وتعيد تدوير العناصر الغذائية وتشكّل غذاءً لكائنات أخرى، ومع ذلك نادراً ما تُلاحظ أو تُوثّق. التوثيق المحلي يبني سجلاً بصرياً لطبيعة الإمارات ويساعد الناس على تقدير ما يعيش من حولهم.",
+   "visible": true,
+   "id": "q4"
+  },
+  {
+   "group_en": "Trips and workshops",
+   "group_ar": "الرحلات والورش",
+   "q_en": "What happens on an exploration trip?",
+   "q_ar": "ماذا يحدث في الرحلة الاستكشافية؟",
+   "a_en": "Exploration trips are guided walks for small groups. Maryam shows participants how to find, observe and photograph insects and spiders. Day trips focus on habitat and patience; night trips use torches and diffused flash to find species that appear after dark.",
+   "a_ar": "الرحلات الاستكشافية جولات بإرشاد لمجموعات صغيرة، تعلّم فيها مريم المشاركين كيف يجدون الحشرات والعناكب ويراقبونها ويصوّرونها. تركّز الرحلات النهارية على البيئة والصبر، وتستعين الرحلات الليلية بالمصابيح والفلاش الموزّع لاكتشاف كائنات لا تظهر إلا بعد حلول الظلام.",
+   "visible": true,
+   "id": "q5"
+  },
+  {
+   "group_en": "Trips and workshops",
+   "group_ar": "الرحلات والورش",
+   "q_en": "Do you organise trips for children?",
+   "q_ar": "هل تنظّمين رحلات للأطفال؟",
+   "a_en": "Yes. Children's trips and workshops introduce young explorers to nature with magnifying glasses, printed macro photographs and simple field observation. Schools and families can book a session through the contact page.",
+   "a_ar": "نعم. رحلات الأطفال والورش التعليمية تعرّف المستكشفين الصغار بالطبيعة باستخدام العدسات المكبّرة وصور الماكرو المطبوعة والملاحظة الميدانية البسيطة. يمكن للمدارس والعائلات حجز جلسة عبر صفحة التواصل.",
+   "visible": true,
+   "id": "q6"
+  },
+  {
+   "group_en": "Trips and workshops",
+   "group_ar": "الرحلات والورش",
+   "q_en": "Do you offer educational photography workshops?",
+   "q_ar": "هل تقدّمين ورشاً تعليمية للتصوير؟",
+   "a_en": "Yes. Workshops cover how to observe small subjects, approach them without disturbing them, and photograph them with care. Content is adapted to the group, from children to adults.",
+   "a_ar": "نعم. تتناول الورش التعليمية للتصوير كيفية ملاحظة الكائنات الصغيرة والاقتراب منها دون إزعاجها وتصويرها بعناية، ويُكيَّف المحتوى حسب المجموعة، من الأطفال إلى الكبار.",
+   "visible": true,
+   "id": "q7"
+  },
+  {
+   "group_en": "Trips and workshops",
+   "group_ar": "الرحلات والورش",
+   "q_en": "Do I need a professional camera to join?",
+   "q_ar": "هل أحتاج إلى كاميرا احترافية للمشاركة؟",
+   "a_en": "Children's sessions use magnifiers and printed photographs, so no camera is needed. For photography-focused trips, ask about equipment when you book and Maryam will advise.",
+   "a_ar": "لا تحتاج جلسات الأطفال إلى كاميرا، إذ تُستخدم العدسات المكبّرة والصور المطبوعة. أما الرحلات المخصصة للتصوير، فاسأل عن المعدات عند الحجز وستقدّم لك مريم النصيحة.",
+   "visible": true,
+   "id": "q8"
+  },
+  {
+   "group_en": "Trips and workshops",
+   "group_ar": "الرحلات والورش",
+   "q_en": "Where do the trips take place?",
+   "q_ar": "أين تُقام الرحلات؟",
+   "a_en": "Trips take place in natural areas in the UAE, from woodland to desert. The meeting point is confirmed for each trip when you book.",
+   "a_ar": "تُقام الرحلات في مناطق طبيعية داخل دولة الإمارات، من الغابات إلى الصحراء، ويُؤكَّد مكان اللقاء لكل رحلة عند الحجز.",
+   "visible": true,
+   "id": "q9"
+  },
+  {
+   "group_en": "Prints, exhibitions and booking",
+   "group_ar": "المطبوعات والمعارض والحجز",
+   "q_en": "Can I buy prints of Maryam's photographs?",
+   "q_ar": "هل يمكنني شراء مطبوعات من صور مريم؟",
+   "a_en": "Yes. Select a photograph from the gallery and send an inquiry with its catalogue number, for example No. 01.",
+   "a_ar": "نعم. اختر صورة من المعرض وأرسل استفساراً يتضمن رقمها، مثل رقم 01.",
+   "visible": true,
+   "id": "q10"
+  },
+  {
+   "group_en": "Prints, exhibitions and booking",
+   "group_ar": "المطبوعات والمعارض والحجز",
+   "q_en": "Can Maryam exhibit at our school, venue or event?",
+   "q_ar": "هل يمكن لمريم إقامة معرض في مدرستنا أو مكاننا أو فعاليتنا؟",
+   "a_en": "Yes. Her outdoor print displays work well in schools, parks, cultural venues and community events. Share your dates and space in an inquiry.",
+   "a_ar": "نعم. تناسب معارضها الخارجية المدارس والحدائق والمراكز الثقافية والفعاليات المجتمعية. شارك التواريخ وطبيعة المكان في استفسارك.",
+   "visible": true,
+   "id": "q11"
+  },
+  {
+   "group_en": "Prints, exhibitions and booking",
+   "group_ar": "المطبوعات والمعارض والحجز",
+   "q_en": "How do I book a trip or workshop?",
+   "q_ar": "كيف أحجز رحلة أو ورشة؟",
+   "a_en": "Open the Book a trip page, choose an available date in the calendar, transfer the fee and upload the receipt with your details. For private groups or schools, use the contact page or WhatsApp +971 52 913 7373.",
+   "a_ar": "افتح صفحة احجز رحلة، واختر موعداً متاحاً من التقويم، ثم حوّل الرسوم وارفع الإيصال مع بياناتك. للمجموعات الخاصة والمدارس، استخدم صفحة التواصل أو واتساب ‎+971 52 913 7373‎.",
+   "visible": true,
+   "id": "q12"
+  }
+ ],
+ "topics": [
+  {
+   "en": "Print purchase",
+   "ar": "شراء مطبوعة"
+  },
+  {
+   "en": "Exhibition",
+   "ar": "معرض"
+  },
+  {
+   "en": "Exploration trip",
+   "ar": "رحلة استكشافية"
+  },
+  {
+   "en": "Children's trip or workshop",
+   "ar": "رحلة أو ورشة للأطفال"
+  },
+  {
+   "en": "Photography workshop",
+   "ar": "ورشة تعليمية للتصوير"
+  },
+  {
+   "en": "Commission",
+   "ar": "تكليف بالتصوير"
+  },
+  {
+   "en": "Media",
+   "ar": "إعلام"
+  }
+ ],
+ "booking": {
+  "note_en": "Please complete the registration by filling in the details below and uploading the payment confirmation.",
+  "note_ar": "يرجى إكمال التسجيل بتعبئة البيانات أدناه ورفع إثبات الدفع.",
+  "bank_name": "ADIB",
+  "account_holder": "MARYAM AL ALI",
+  "account_number": "23906783",
+  "iban": "AE380500000000023906783",
+  "swift": "ABDIAEADXXX",
+  "currency": "AED"
+ },
+ "seo": {
+  "domain": "https://macrobymaryam.com",
+  "site_name_en": "Macro by Maryam",
+  "site_name_ar": "ماكرو باي مريم",
+  "image_sitemap": true,
+  "pages": {
+   "index": {
+    "title_en": "Macro by Maryam | Emirati Macro Photographer, UAE",
+    "desc_en": "Maryam Aalali is an Emirati macro photographer documenting UAE biodiversity: insects, spiders and bees, plus exploration trips and children's workshops.",
+    "title_ar": "ماكرو باي مريم | مصورة ماكرو إماراتية",
+    "desc_ar": "مريم آل علي مصورة إماراتية موهوبة توثّق التنوع البيولوجي في الإمارات بعدسة الماكرو: حشرات وعناكب ونحل، مع رحلات استكشافية وورش تعليمية للأطفال.",
+    "og_image": "hero-tiger",
+    "noindex": false,
+    "sitemap": true,
+    "priority": "1.0",
+    "changefreq": "monthly"
+   },
+   "about": {
+    "title_en": "About Maryam Aalali | Emirati Macro Photographer",
+    "desc_en": "Meet Maryam Aalali, a talented Emirati photographer who turned a childhood love of insects into local documentation of UAE biodiversity.",
+    "title_ar": "عن مريم آل علي | مصورة إماراتية موهوبة",
+    "desc_ar": "تعرّف على مريم آل علي، مصورة إماراتية حوّلت شغف الطفولة بالحشرات إلى توثيق محلي للتنوع البيولوجي في دولة الإمارات بتصوير الماكرو.",
+    "og_image": "bts-portrait",
+    "noindex": false,
+    "sitemap": true,
+    "priority": "0.8",
+    "changefreq": "monthly"
+   },
+   "gallery": {
+    "title_en": "Macro Photography Gallery | UAE Insects & Spiders",
+    "desc_en": "Explore macro photographs of UAE insects, spiders, bees and butterflies by Maryam Aalali, each labelled with its common name and scientific family.",
+    "title_ar": "معرض تصوير الماكرو | حشرات وعناكب الإمارات",
+    "desc_ar": "صور ماكرو لحشرات وعناكب ونحل وفراشات من دولة الإمارات بعدسة مريم آل علي، لكل صورة اسمها الشائع وعائلتها العلمية.",
+    "og_image": "jumper-eyes",
+    "noindex": false,
+    "sitemap": true,
+    "priority": "0.9",
+    "changefreq": "weekly"
+   },
+   "projects": {
+    "title_en": "Exploration Trips & Kids Photography Workshops, UAE",
+    "desc_en": "Biodiversity documentation, bee photography, exploration trips, children's photography workshops and outdoor macro exhibitions in the UAE.",
+    "title_ar": "رحلات استكشافية وورش تعليمية للتصوير | المشاريع",
+    "desc_ar": "توثيق التنوع البيولوجي، رحلات استكشافية نهارية وليلية، رحلات أطفال وورش تعليمية للتصوير، ومعارض ماكرو في الهواء الطلق في الإمارات.",
+    "og_image": "bts-night",
+    "noindex": false,
+    "sitemap": true,
+    "priority": "0.9",
+    "changefreq": "monthly"
+   },
+   "book": {
+    "title_en": "Book a Macro Walk or Kids Trip | Calendar, UAE",
+    "desc_en": "Check available dates and book a macro exploration trip, night walk or children's trip with Emirati photographer Maryam Aalali in the UAE.",
+    "title_ar": "احجز رحلة استكشافية أو رحلة أطفال | التقويم",
+    "desc_ar": "اطّلع على المواعيد المتاحة واحجز رحلة ماكرو استكشافية أو جولة ليلية أو رحلة أطفال مع المصورة الإماراتية مريم آل علي في الإمارات.",
+    "og_image": "bts-forest",
+    "noindex": false,
+    "sitemap": true,
+    "priority": "0.9",
+    "changefreq": "weekly"
+   },
+   "faq": {
+    "title_en": "FAQ | Macro Trips & Photography Workshops in the UAE",
+    "desc_en": "Answers about Maryam Aalali's exploration trips, children's trips, educational photography workshops, macro prints and how to book in the UAE.",
+    "title_ar": "الأسئلة الشائعة | رحلات الأطفال وورش التصوير",
+    "desc_ar": "إجابات عن الرحلات الاستكشافية ورحلات الأطفال والورش التعليمية للتصوير وشراء المطبوعات والحجز مع المصورة الإماراتية مريم آل علي.",
+    "og_image": "bts-walk",
+    "noindex": false,
+    "sitemap": true,
+    "priority": "0.7",
+    "changefreq": "monthly"
+   },
+   "contact": {
+    "title_en": "Contact Maryam Aalali | Book a Trip or Workshop",
+    "desc_en": "Book an exploration trip, a children's workshop, an exhibition or a print with Emirati macro photographer Maryam Aalali. Email, WhatsApp and Instagram.",
+    "title_ar": "تواصل مع مريم آل علي | احجز رحلة أو ورشة",
+    "desc_ar": "احجز رحلة استكشافية أو ورشة تعليمية للأطفال أو معرضاً أو مطبوعة مع مصورة الماكرو الإماراتية مريم آل علي عبر البريد أو واتساب أو إنستغرام.",
+    "og_image": "bts-prints",
+    "noindex": false,
+    "sitemap": true,
+    "priority": "0.7",
+    "changefreq": "monthly"
+   }
+  }
+ },
+ "geo": {
+  "summary_en": "Maryam Aalali (مريم آل علي) is an Emirati macro photographer who documents the biodiversity of the United Arab Emirates: insects, spiders, bees and other small creatures photographed in their own habitat. She also runs exploration trips (day and night), children's trips, educational photography workshops and outdoor exhibitions of macro prints in the UAE.",
+  "notes_en": "The site is bilingual. English pages are at the root; Arabic pages are under /ar/. All photographs are © Maryam Aalali and may not be reused without permission.",
+  "facts": [
+   "Name: Maryam Aalali (Arabic: مريم آل علي)",
+   "Brand: macro by maryam (ماكرو باي مريم)",
+   "Role: Emirati macro photographer documenting UAE biodiversity",
+   "Based in: United Arab Emirates",
+   "Services: macro photography prints, outdoor exhibitions, guided exploration trips, children's trips and educational workshops, photography workshops, commissions, media",
+   "Booking: available dates, prices and seats are on the Book a trip page; registration requires a bank transfer and receipt upload"
+  ],
+  "extra_md": "",
+  "include_pages": true,
+  "include_faq": true,
+  "include_gallery": true,
+  "person": {
+   "job_en": "Macro photographer",
+   "job_ar": "مصورة ماكرو",
+   "desc_en": "Emirati macro photographer documenting the biodiversity of the UAE.",
+   "desc_ar": "مصورة إماراتية توثّق التنوع البيولوجي في دولة الإمارات بتصوير الماكرو.",
+   "image": "bts-portrait",
+   "nationality": "United Arab Emirates",
+   "area": "United Arab Emirates",
+   "knows": [
+    "Macro photography",
+    "Insects",
+    "Spiders",
+    "Bees",
+    "Biodiversity of the United Arab Emirates",
+    "Nature documentation",
+    "تصوير الماكرو",
+    "الحشرات",
+    "التنوع البيولوجي"
+   ],
+   "same_as": [
+    "https://www.instagram.com/macrobymaryam/"
+   ]
+  },
+  "services": [
+   {
+    "name_en": "Exploration trips",
+    "name_ar": "رحلات استكشافية",
+    "desc_en": "Guided day and night macro exploration trips for small groups in the UAE.",
+    "desc_ar": "رحلات استكشافية نهارية وليلية بإرشاد لمجموعات صغيرة في الإمارات."
+   },
+   {
+    "name_en": "Children's trips and educational workshops",
+    "name_ar": "رحلات أطفال وورش تعليمية",
+    "desc_en": "Nature trips and educational photography workshops for children.",
+    "desc_ar": "رحلات في الطبيعة وورش تعليمية للتصوير للأطفال."
+   },
+   {
+    "name_en": "Macro photography exhibitions",
+    "name_ar": "معارض تصوير الماكرو",
+    "desc_en": "Outdoor exhibitions of macro prints of UAE biodiversity.",
+    "desc_ar": "معارض خارجية لمطبوعات ماكرو للتنوع البيولوجي في الإمارات."
+   },
+   {
+    "name_en": "Macro photography prints",
+    "name_ar": "مطبوعات تصوير الماكرو",
+    "desc_en": "Fine prints of UAE insects and spiders.",
+    "desc_ar": "مطبوعات فنية لحشرات وعناكب الإمارات."
+   }
+  ],
+  "ai_bots": {
+   "GPTBot": true,
+   "OAI-SearchBot": true,
+   "ChatGPT-User": true,
+   "ClaudeBot": true,
+   "Claude-SearchBot": true,
+   "PerplexityBot": true,
+   "Google-Extended": true,
+   "Applebot-Extended": true,
+   "CCBot": true,
+   "meta-externalagent": true,
+   "Bytespider": true
+  }
+ },
+ "robots": {
+  "disallow": [
+   "/admin.html",
+   "/api/"
+  ],
+  "extra": ""
+ },
+ "tracking": {
+  "ga4": "G-CQBGP1Z1RW",
+  "gsc": "7HgB_gmNNNafWjOsyUokJCXgjdEiCMhJ017e7nbNmRk",
+  "bing": "",
+  "gtm": "",
+  "meta_pixel": "",
+  "head_code": "",
+  "body_code": ""
+ }
+}

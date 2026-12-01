@@ -1,38 +1,48 @@
 # Running on Replit
 
-This is an existing static English/Arabic photography website. Keep its Python
-builder, plain JavaScript, and `public/` layout.
+English/Arabic photography website with bookings, leads and a CMS. Keep the Python
+renderer, plain JavaScript and the `public/` layout.
 
-## Preview
+## How it runs
 
-Use the **Start application** workflow (or Run). It runs:
+`server.py` (Python standard library only, no installs) serves the site on port 5000:
 
-```sh
-python3 -m http.server 5000 --bind 0.0.0.0 --directory public
-```
+- Pages, `sitemap.xml`, `robots.txt` and `llms.txt` are rendered from the content
+  published in the admin (Supabase table `cms_content`), merged over the defaults in
+  `src/content.json`. Content is cached for 60 seconds and refreshed at once when the
+  admin publishes.
+- Everything else (CSS, JS, images, `admin.html`) is served from `public/`.
+- `/media/*` serves images uploaded in the admin (Supabase Storage bucket `media`).
+- `/api/status`, `/api/revalidate` and `/api/preview` are used by the admin.
+  The last two require an admin login.
+- If Supabase is not configured or cannot be reached, the server uses the last good
+  content, or the defaults. The site never goes down because of the CMS.
 
-The server uses only Python's standard library; no installation or build is
-needed to serve the committed website. Only `public/` is exposed.
+Deployment type: **Autoscale** (`.replit` → `[deployment]`, run `python3 server.py`).
+Static deployment would lose live CMS publishing.
 
-- English: `/`
-- Arabic: `/ar/`
-- Booking: `/book.html` and `/ar/book.html`
-- Admin: `/admin.html`
+## Secrets
 
-## Backend status
+Set these in **Tools → Secrets** (the deployment uses them too):
 
-The imported `public/assets/config.js` has empty Supabase settings. Booking and
-admin therefore run in the project's existing preview mode with example data;
-bookings and admin changes are not saved to a live backend.
+| Secret | Value |
+| --- | --- |
+| `SUPABASE_URL` | `https://xxxx.supabase.co` (Supabase → Project Settings → API) |
+| `SUPABASE_ANON_KEY` | the **anon public** key |
 
-For live use, follow `SETUP.md` to provision Supabase, apply the existing SQL, and
-create an admin. Configure the project URL and public anon key in
-`public/assets/config.js`. Never put a service-role key in browser code. No
-replacement database or authentication provider is required.
+The browser code reads the same two values from `public/assets/config.js`, so put
+them there too. The anon key is public by design. **Never** use the `service_role`
+key anywhere in this project.
 
-## Editing
+## URLs
 
-Edit page content in `src/build.py` and the styles/scripts in `src/`, then run
-`python3 src/build.py` to regenerate `public/`. Rebuilding requires Pillow
-(see `README.md`); serving the existing output does not. Supabase setup and
-publishing are separate from running the development preview.
+- English `/`, Arabic `/ar/`, booking `/book.html`, admin `/admin.html`.
+
+## Editing code
+
+- Page templates: `src/render.py`. Admin page: `src/admin_page.py`.
+- Default content (texts, images, SEO, GEO…): `src/content.json`. Day-to-day
+  edits are made in the admin, not here.
+- Styles and scripts: `src/*.css`, `src/*.js`.
+- After changing anything in `src/`, run `python3 src/build.py` to copy assets to
+  `public/` and refresh the static fallback pages. Requires Python 3.12+.
