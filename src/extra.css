@@ -125,3 +125,5 @@ img{height:auto}
 .sent[hidden]{display:none}
 .sent h3{font:300 1.8rem/1.2 var(--f-display);color:var(--ivory)}
 .sent:focus{outline:none}
+.fine a.credit{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(246,243,237,.35)}
+.fine a.credit:hover{color:var(--ivory)}

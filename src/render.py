@@ -58,6 +58,15 @@ def faq_groups():
         groups.setdefault(q.get('group_en', ''), []).append(q)
     return list(groups.items())
 def S(k): return (C.get('site') or {}).get(k, '')
+def safe_url(u):
+    """Links typed in the admin: web, mail and phone links or site-relative paths only (no javascript:, data: …)."""
+    u = str(u or '').strip()
+    if re.match(r'^(https?://|mailto:|tel:)', u, re.I): return u
+    if re.match(r'^[a-z][a-z0-9+.-]*:', u, re.I): return ''
+    return u if re.match(r'^[/#A-Za-z0-9._-]', u) else ''
+def json_script(obj):
+    """JSON placed inside <script>: '<' is escaped so no value can close the tag."""
+    return json.dumps(obj, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
 def name(L): return S('name_' + L) or S('name_en')
 def navname(p, L): n = C['nav'].get(p, {}); return n.get(L) or n.get('en') or p
 def in_menu(p): return C['nav'].get(p, {}).get('menu', True)
@@ -169,7 +178,7 @@ def footer(L, page, A):
         f'<li><a class="ltr" href="mailto:{esc(S("email"))}">{esc(S("email"))}</a></li>' if S('email') else '',
         f'<li><a class="ltr" href="https://wa.me/{wa_digits()}" target="_blank" rel="noopener">{esc(S("phone_display") or S("phone"))}</a></li>' if S('phone') else '',
         f'<li><a class="ltr" href="{esc(ig_url())}" target="_blank" rel="noopener">@{esc(S("instagram"))}</a></li>' if S('instagram') else '',
-        ''.join(f'<li><a class="ltr" href="{esc(x.get("url",""))}" target="_blank" rel="noopener">{esc(x.get("label",""))}</a></li>' for x in (S('socials') or []) if x.get('url')),
+        ''.join(f'<li><a class="ltr" href="{esc(safe_url(x.get("url")))}" target="_blank" rel="noopener">{esc(x.get("label",""))}</a></li>' for x in (S('socials') or []) if safe_url(x.get('url'))),
         f'<li>{esc(bi(C["site"],"location",L))}</li>'])
     return f'''<footer>
   <div class="wrap">
@@ -188,7 +197,7 @@ def footer(L, page, A):
     </div>
     <div class="fine">
       <span>© {datetime.date.today().year} {esc(S('copyright'))} · {t(L,'footer.all_photographs_protected')}</span>
-      <span><a href="{A}sitemap.xml">{t(L,'footer.sitemap')}</a> · <a href="{A}admin.html" rel="nofollow">{t(L,'footer.admin')}</a> · {t(L,'footer.brand_identity_by_ola')}</span>
+      <span><a href="{A}sitemap.xml">{t(L,'footer.sitemap')}</a> · <a href="{A}admin.html" rel="nofollow">{t(L,'footer.admin')}</a> · {t(L,'footer.brand_identity_by_ola')}{credit(L)}</span>
     </div>
   </div>
 </footer>'''
@@ -200,6 +209,11 @@ LIGHTBOX = lambda L: f'''<div class="lb" id="lb" hidden role="dialog" aria-modal
     <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="{ta(L,'common.next_photograph')}"><span>→</span></button></div>
   <div class="label" id="lbLabel"></div>
 </div>'''
+
+def credit(L):
+    u, n = S('credit_url'), S('credit_name_' + L) or S('credit_name_en')
+    if not (u and n and re.match(r'^https://', u)): return ''
+    return f' · {t(L,"footer.powered_by")} <a class="credit" href="{esc(u)}" target="_blank" rel="noopener">{esc(n)}</a>'
 
 def crumbs(L, page):
     return (f'<nav aria-label="{ta(L,'common.breadcrumb')}"><ol class="crumbs"><li><a href="index.html">{navname("index",L)}</a></li>'
@@ -315,7 +329,7 @@ def p_index(L, A):
 def p_about(L, A):
     lay = C['layout']
     strip = ''.join(tag_img(k,L,A) for k in lay['about_strip'] if k in C['media'])
-    pr = ''.join(f'<a href="{esc(x.get("href",""))}"><h3>{bi(x,"title",L)}</h3><p>{bi(x,"text",L)}</p></a>' for x in C['practice'])
+    pr = ''.join(f'<a href="{esc(safe_url(x.get("href")))}"><h3>{bi(x,"title",L)}</h3><p>{bi(x,"text",L)}</p></a>' for x in C['practice'])
     return f'''
 <section class="band paper" style="padding-top:clamp(2.5rem,5vw,4rem)">
   <div class="wrap" style="display:grid;gap:clamp(2rem,4vw,3.5rem)">
@@ -399,7 +413,7 @@ def p_projects(L, A):
     out = ''
     for n, p in enumerate(projects()):
         tags = '<div class="fmt">' + ''.join(f'<span>{lab(x,L)}</span>' for x in p.get('tags', [])) + '</div>'
-        link = f'<a class="tlink" href="{esc(p["link_href"])}">{bi(p,"link_text",L)} <span class="arrow">→</span></a>' if p.get('link_href') and bi(p,'link_text',L) else ''
+        link = f'<a class="tlink" href="{esc(safe_url(p["link_href"]))}">{bi(p,"link_text",L)} <span class="arrow">→</span></a>' if p.get('link_href') and bi(p,'link_text',L) else ''
         out += f'''
   <article class="proj{" flip" if n % 2 else ""}" id="{esc(p['id'])}">
     <div class="txt">
@@ -607,10 +621,12 @@ def jsonld(L, page):
               "description": bi(pr, 'desc', L), "knowsAbout": [k for k in pr.get('knows', []) if k],
               "image": abs_of(M(pr.get('image')).get('src', '')) if pr.get('image') in C['media'] else None,
               "url": f"{D}/", "email": f"mailto:{S('email')}" if S('email') else None, "telephone": S('phone') or None,
-              "sameAs": [x for x in pr.get('same_as', []) if x], "workLocation": {"@type": "Country", "name": pr.get('area') or 'United Arab Emirates'}}
+              "sameAs": [x for x in pr.get('same_as', []) if re.match(r'^https?://', str(x or ''))], "workLocation": {"@type": "Country", "name": pr.get('area') or 'United Arab Emirates'}}
     person = {k: v for k, v in person.items() if v not in (None, '', [])}
     website = {"@type": "WebSite", "@id": f"{D}/#website", "url": f"{D}/", "name": C['seo'].get('site_name_en'), "alternateName": C['seo'].get('site_name_ar'),
                "inLanguage": ["en", "ar"], "publisher": {"@id": pid}}
+    if S('credit_url') and re.match(r'^https://', S('credit_url')):
+        website["creator"] = {"@type": "Person", "name": S('credit_name_en'), "url": S('credit_url')}
     ptype = {'index': 'WebPage', 'about': 'AboutPage', 'gallery': 'ImageGallery', 'projects': 'CollectionPage', 'faq': 'FAQPage', 'contact': 'ContactPage', 'book': 'WebPage'}[page]
     wp = {"@type": ptype, "@id": u + "#webpage", "url": u, "name": title, "description": desc, "inLanguage": L, "isPartOf": {"@id": f"{D}/#website"},
           "about": {"@id": pid}, "primaryImageOfPage": {"@type": "ImageObject", "url": abs_of(M(og_key(page)).get('src', ''))}}
@@ -629,7 +645,7 @@ def jsonld(L, page):
                           "areaServed": {"@type": "Country", "name": pr.get('area') or 'United Arab Emirates'}})
     if page == 'faq':
         wp["mainEntity"] = [{"@type": "Question", "name": bi(q, 'q', L), "acceptedAnswer": {"@type": "Answer", "text": bi(q, 'a', L)}} for q in faqs()]
-    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return json_script({"@context": "https://schema.org", "@graph": graph})
 
 # ---------- head + tracking ----------
 def tracking_head():
@@ -705,7 +721,7 @@ def public_settings():
 def scripts(page, A):
     s = ''
     if page in ('book', 'contact'):
-        data = json.dumps(public_settings(), ensure_ascii=False).replace('</', '<\\/')
+        data = json_script(public_settings())
         s += f'<script>window.MBM_SITE={data};</script>\n'
         s += f'<script src="{A}assets/config.js"></script>\n<script src="{SUPA}"></script>\n<script src="{A}assets/data.js"></script>\n'
     s += f'<script src="{A}assets/site.js" defer></script>'

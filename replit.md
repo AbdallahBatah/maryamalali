@@ -30,13 +30,13 @@ Set these in **Tools → Secrets** (the deployment uses them too):
 | `SUPABASE_URL` | `https://xxxx.supabase.co` (Supabase → Project Settings → API) |
 | `SUPABASE_ANON_KEY` | the **anon public** key |
 
-The browser code reads the same two values from `public/assets/config.js`, so put
-them there too. The anon key is public by design. **Never** use the `service_role`
-key anywhere in this project.
+The server also serves them to the browser as `/assets/config.js`, so nothing else
+needs editing. The anon key is public by design. **Never** use the `service_role`
+key anywhere in this project: the server refuses to go live with it.
 
 ## URLs
 
-- English `/`, Arabic `/ar/`, booking `/book.html`, admin `/admin.html`.
+- English `/`, Arabic `/ar/`, booking `/book.html`, admin `/admin` (sign-in required).
 
 ## Editing code
 

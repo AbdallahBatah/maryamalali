@@ -12,9 +12,9 @@ const S = {
          max:n=>`Only ${n} seat${n===1?'':'s'} left on this trip.`, pname:'Add a name for every participant.', page:'Choose an age for every child.', pmobile:"Add a parent's mobile for every child.",
          allergy:'Tell us whether anyone has allergies.', allergyDetails:'Describe the allergies so we can prepare.', photo:'Choose whether you agree to appear in photos.',
          rules:'Please agree to the trip rules to continue.', receipt:'Upload your payment receipt.', receiptSize:'The receipt must be under 10 MB.', receiptType:'Upload the receipt as an image or PDF.',
-         not_enough_seats:'Sorry, there are not enough seats left. Reduce the number of participants or choose another date.', trip_closed:'This trip is no longer taking registrations.',
+         not_enough_seats:'Sorry, there are not enough seats left. Reduce the number of participants or choose another date.', trip_closed:'This trip is no longer taking registrations.', too_many:'Several bookings were just made with this email. Please wait a little, or contact Maryam directly.', too_large:'Some details are too long. Please shorten them and try again.', not_connected:'Online booking is not open yet. Please contact Maryam directly.',
          trip_not_found:'This trip is no longer available. Please choose another date.', generic:'Your registration could not be sent. Check your connection and try again; your details are still here.'},
-      demo:'Preview mode: these are example dates and nothing is saved to Maryam\'s bookings until the site is connected to its database.'},
+      demo:'Review copy: these are example dates, and nothing is saved to Maryam\'s bookings.', offline:'Online booking opens soon. To reserve a place now, message Maryam on WhatsApp or by email from the Contact page.'},
   ar:{seats:n=>n===1?'مقعد واحد متبقٍ':n+' مقاعد متبقية', full:'مكتملة', few:'مقاعد قليلة متبقية', book:'احجز هذه الرحلة', perPerson:'للشخص', child:'للطفل',
       noTrips:'لا توجد رحلات مجدولة هذا الشهر.', nextTrips:'الشهر التالي', allMonth:'كل رحلات الشهر', selDay:'رحلات يوم ', loading:'جارٍ تحميل الرحلات…',
       loadErr:'تعذّر تحميل الرحلات. تحقّق من الاتصال وأعد تحميل الصفحة.', adult:'بالغ', childN:'طفل', name:'الاسم الكامل', age:'العمر', parentMobile:'جوال ولي الأمر',
@@ -24,9 +24,9 @@ const S = {
          max:n=>`المتبقي في هذه الرحلة ${n} مقاعد فقط.`, pname:'أضف اسماً لكل مشارك.', page:'اختر عمر كل طفل.', pmobile:'أضف جوال ولي الأمر لكل طفل.',
          allergy:'أخبرنا إن كان لدى أحد المشاركين حساسية.', allergyDetails:'اذكر نوع الحساسية لنستعد لها.', photo:'اختر إن كنت توافق على الظهور في الصور.',
          rules:'يرجى الموافقة على تعليمات الرحلة للمتابعة.', receipt:'ارفع إيصال الدفع.', receiptSize:'يجب أن يكون حجم الإيصال أقل من 10 ميغابايت.', receiptType:'ارفع الإيصال كصورة أو ملف PDF.',
-         not_enough_seats:'عذراً، لا توجد مقاعد كافية. قلّل عدد المشاركين أو اختر موعداً آخر.', trip_closed:'هذه الرحلة لم تعد تستقبل تسجيلات.',
+         not_enough_seats:'عذراً، لا توجد مقاعد كافية. قلّل عدد المشاركين أو اختر موعداً آخر.', trip_closed:'هذه الرحلة لم تعد تستقبل تسجيلات.', too_many:'تم إرسال عدة حجوزات بهذا البريد للتو. يرجى الانتظار قليلاً أو التواصل مع مريم مباشرة.', too_large:'بعض التفاصيل طويلة جداً. يرجى اختصارها والمحاولة مجدداً.', not_connected:'الحجز الإلكتروني غير متاح بعد. يرجى التواصل مع مريم مباشرة.',
          trip_not_found:'هذه الرحلة لم تعد متاحة. يرجى اختيار موعد آخر.', generic:'تعذّر إرسال التسجيل. تحقّق من الاتصال وحاول مجدداً، بياناتك ما زالت محفوظة هنا.'},
-      demo:'وضع المعاينة: هذه مواعيد تجريبية، ولن تُحفظ أي حجوزات قبل ربط الموقع بقاعدة البيانات.'}
+      demo:'نسخة مراجعة: هذه مواعيد تجريبية، ولن تُحفظ أي حجوزات.', offline:'الحجز الإلكتروني متاح قريباً. للحجز الآن، راسلي مريم عبر واتساب أو البريد الإلكتروني من صفحة التواصل.'}
 }[L];
 
 const fmtDate = (d, o) => new Intl.DateTimeFormat(LOC, o).format(new Date(d+'T00:00:00'));
@@ -226,7 +226,7 @@ async function load(first=true){
   renderCal();
 }
 
-if(!MBM.live){ const n=$('#demoNote'); n.textContent=S.demo; n.hidden=false; }
+if(!MBM.live){ const n=$('#demoNote'); n.textContent=MBM.demo?S.demo:S.offline; n.hidden=false; }
 $('#calPrev').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);selDay=null;renderCal()};
 $('#calNext').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);selDay=null;renderCal()};
 $('#calGrid').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;selDay=selDay===b.dataset.day?null:b.dataset.day;renderCal();$('#slots').scrollIntoView({behavior:'smooth',block:'nearest'})});

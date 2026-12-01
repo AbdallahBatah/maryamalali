@@ -1,4 +1,5 @@
 """admin.html: bookings, leads and the website CMS (English interface)."""
+import html
 from render import FONTS, SUPA
 
 NAV = [
@@ -28,14 +29,15 @@ def fmt_buttons(id_, label):
 
 
 def admin_html(gsc=''):
-    verify = f'<meta name="google-site-verification" content="{gsc}">\n' if gsc else ''
+    verify = f'<meta name="google-site-verification" content="{html.escape(gsc, quote=True)}">\n' if gsc else ''
     return f"""<!doctype html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Admin · macro by maryam</title>
-{verify}<meta name="robots" content="noindex, nofollow">
+<title>Admin sign in · macro by maryam</title>
+{verify}<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="same-origin">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="{FONTS}">
@@ -46,20 +48,40 @@ def admin_html(gsc=''):
 <div class="a-login" id="login">
   <div class="card">
     <span class="mark" aria-hidden="true"></span>
-    <div><p class="eyebrow">macro by maryam</p><h1>Admin</h1></div>
-    <div id="loginLive">
-      <form id="loginForm" class="aform" novalidate>
-        <div class="field"><label for="l-email">Email</label><input id="l-email" name="email" type="email" autocomplete="username" required></div>
-        <div class="field"><label for="l-pass">Password</label><input id="l-pass" name="password" type="password" autocomplete="current-password" required></div>
-        <p class="err" id="lErr" hidden role="alert"></p>
-        <button class="btn solid" type="submit">Sign in</button>
-      </form>
+    <div><p class="eyebrow">macro by maryam</p><h1 id="lTitle">Admin sign in</h1></div>
+    <p class="note" id="lNote" hidden role="status"></p>
+
+    <form id="loginForm" class="aform" novalidate hidden>
+      <div class="field"><label for="l-email">Email</label><input id="l-email" name="email" type="email" autocomplete="username" inputmode="email" spellcheck="false" required></div>
+      <div class="field"><label for="l-pass">Password</label>
+        <div class="pw"><input id="l-pass" name="password" type="password" autocomplete="current-password" required><button type="button" class="pw-t" data-pw="l-pass" aria-label="Show password">Show</button></div></div>
+      <p class="err" id="lErr" hidden role="alert"></p>
+      <button class="btn solid" type="submit">Sign in</button>
+      <button class="tlink small" type="button" id="toForgot">Forgot your password?</button>
+      <p class="muted small" id="demoHint" hidden>Review copy: sign in with any email and the password <b>demo</b>. Example data only, stored in this browser.</p>
+    </form>
+
+    <form id="forgotForm" class="aform" novalidate hidden>
+      <p class="muted small">Enter the admin email. If it belongs to an admin account, a link to set a new password will arrive in a few minutes.</p>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="username" inputmode="email" spellcheck="false" required></div>
+      <p class="err" id="fErr" hidden role="alert"></p>
+      <button class="btn solid" type="submit">Send reset link</button>
+      <button class="tlink small" type="button" data-back>Back to sign in</button>
+    </form>
+
+    <form id="resetForm" class="aform" novalidate hidden>
+      <p class="muted small">Choose a new password: at least 10 characters, with letters and numbers. Avoid one you use elsewhere.</p>
+      <div class="field"><label for="r-pass">New password</label>
+        <div class="pw"><input id="r-pass" type="password" autocomplete="new-password" minlength="10" required><button type="button" class="pw-t" data-pw="r-pass" aria-label="Show password">Show</button></div></div>
+      <div class="field"><label for="r-pass2">Repeat the new password</label><input id="r-pass2" type="password" autocomplete="new-password" required></div>
+      <p class="err" id="rErr" hidden role="alert"></p>
+      <button class="btn solid" type="submit">Save new password</button>
+    </form>
+
+    <div id="loginOffline" hidden class="aform">
+      <p class="muted">The admin is not connected to its database yet, so nobody can sign in. Add the Supabase settings (see SETUP.md, step 3) and reload this page.</p>
     </div>
-    <div id="loginDemo" hidden style="display:grid;gap:1rem">
-      <p class="muted">The database is not connected yet, so the admin opens in preview mode with example trips, bookings and leads. Changes stay in this browser.</p>
-      <button class="btn solid" type="button" id="enterDemo">Open the admin preview</button>
-    </div>
-    <a class="tlink" href="index.html" style="justify-self:start">Back to the website</a>
+    <a class="tlink small" href="index.html" style="justify-self:start">Back to the website</a>
   </div>
 </div>
 
@@ -71,7 +93,7 @@ def admin_html(gsc=''):
     <a class="vs" href="index.html" target="_blank" rel="noopener">View website</a>
     <button class="lang" type="button" id="signOut">Sign out</button>
   </div></header>
-  <div class="demo-bar" id="demoBar" hidden><span>Preview mode: everything works, but changes are saved in this browser only. Connect Supabase to take real bookings and publish content.</span><button type="button" id="resetDemo">Reset preview data</button></div>
+  <div class="demo-bar" id="demoBar" hidden><span>Review copy: example data, saved in this browser only. The real admin signs in to the live database.</span><button type="button" id="resetDemo">Reset preview data</button></div>
   <div class="a-shell">
     <nav class="a-nav" aria-label="Admin sections">
       {nav()}

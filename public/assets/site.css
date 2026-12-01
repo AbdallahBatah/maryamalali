@@ -444,6 +444,8 @@ img{height:auto}
 .sent[hidden]{display:none}
 .sent h3{font:300 1.8rem/1.2 var(--f-display);color:var(--ivory)}
 .sent:focus{outline:none}
+.fine a.credit{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(246,243,237,.35)}
+.fine a.credit:hover{color:var(--ivory)}
 
 /* ---------- booking page ---------- */
 .demo-note{border:1px dashed rgba(189,136,117,.6);color:var(--sand);padding:.9rem 1.1rem;font-size:var(--s-small);margin-bottom:2rem;max-width:60rem}

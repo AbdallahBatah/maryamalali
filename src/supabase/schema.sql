@@ -188,6 +188,10 @@ begin
     raise exception 'bad_participants'; end if;
   if coalesce(p->>'receipt_path','') not like (t.id::text || '/%') then raise exception 'bad_receipt'; end if;
   if coalesce((p->>'rules_agreed')::boolean, false) is not true then raise exception 'rules_not_agreed'; end if;
+  if pg_column_size(p) > 40000 then raise exception 'too_large'; end if;
+  if (select count(*) from public.bookings where lower(email) = lower(trim(p->>'email')) and created_at > now() - interval '1 hour') >= 5
+     or (select count(*) from public.bookings where created_at > now() - interval '10 minutes') >= 60 then
+    raise exception 'too_many'; end if;
 
   select coalesce(sum(adults + children), 0) into taken
   from public.bookings where trip_id = t.id and status <> 'cancelled';
@@ -224,7 +228,9 @@ begin
   if nm = '' then raise exception 'missing_name'; end if;
   if em !~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'bad_email'; end if;
   if length(coalesce(p->>'message','')) < 10 then raise exception 'short_message'; end if;
-  if (select count(*) from public.leads where lower(email) = lower(em) and created_at > now() - interval '1 hour') >= 5 then
+  if pg_column_size(p) > 20000 then raise exception 'too_large'; end if;
+  if (select count(*) from public.leads where lower(email) = lower(em) and created_at > now() - interval '1 hour') >= 5
+     or (select count(*) from public.leads where source = 'contact_form' and created_at > now() - interval '10 minutes') >= 60 then
     raise exception 'too_many'; end if;
   insert into public.leads (source, name, email, phone, topic, message, lang, page, attribution)
   values ('contact_form', nm, em, left(trim(coalesce(p->>'phone','')), 40), left(coalesce(p->>'topic',''), 120),
@@ -259,6 +265,7 @@ begin
   returning id into hid;
   return jsonb_build_object('changed', n, 'history_id', hid);
 end $$;
+revoke all on function public.publish_cms(text) from public, anon;
 grant execute on function public.publish_cms(text) to authenticated;
 
 -- Loads an old version as drafts. Nothing changes on the website until you publish again.
@@ -277,6 +284,7 @@ begin
   end loop;
   return jsonb_build_object('ok', true);
 end $$;
+revoke all on function public.restore_cms(bigint) from public, anon;
 grant execute on function public.restore_cms(bigint) to authenticated;
 
 -- ---------- storage ----------
@@ -287,7 +295,9 @@ on conflict (id) do nothing;
 
 drop policy if exists "visitors upload receipts" on storage.objects;
 create policy "visitors upload receipts" on storage.objects for insert to anon, authenticated
-  with check (bucket_id = 'receipts');
+  with check (bucket_id = 'receipts'
+              and (storage.foldername(name))[1] in (select id::text from public.trips where published and trip_date >= current_date - 1)
+              and array_length(storage.foldername(name), 1) = 1);
 drop policy if exists "admins read receipts" on storage.objects;
 create policy "admins read receipts" on storage.objects for select to authenticated
   using (bucket_id = 'receipts' and public.is_admin());

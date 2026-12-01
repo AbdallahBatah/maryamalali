@@ -273,17 +273,19 @@ async function bookingDetail(b){
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 let xlsxLoading=null;
 function loadXLSX(){if(window.XLSX)return Promise.resolve(window.XLSX);if(!xlsxLoading)xlsxLoading=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>res(window.XLSX);s.onerror=()=>{xlsxLoading=null;rej(new Error('xlsx'))};document.head.appendChild(s)});return xlsxLoading}
+/* spreadsheet formula injection: text from website visitors must never start a formula (=, +, -, @) */
+const cell=v=>{const t=String(v??'');return /^[=+\-@\t\r]/.test(t)&&!/^[+-]?[\d\s().]+$/.test(t)?"'"+t:t};
 async function exportRows(name,H,rows,fmt){
   if(!rows.length){toast('Nothing to export with these filters.',1);return}
   if(fmt==='xlsx'){
-    try{const X=await loadXLSX(),ws=X.utils.aoa_to_sheet([H,...rows]);
+    try{const X=await loadXLSX(),ws=X.utils.aoa_to_sheet([H,...rows.map(r=>r.map(v=>typeof v==='string'?cell(v):v))]);
       ws['!cols']=H.map((h,i)=>({wch:Math.min(50,Math.max(String(h).length,...rows.slice(0,300).map(r=>String(r[i]??'').length))+2)}));
       const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,name.slice(0,31));
       download(new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`${name}-${todayIso}.xlsx`);
       toast(`Exported ${rows.length} rows to Excel`);return}
     catch(e){toast('Excel export could not load, so a CSV was exported instead.',1)}
   }
-  const csv='﻿'+[H,...rows].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const csv='﻿'+[H,...rows].map(r=>r.map(v=>`"${cell(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
   download(new Blob([csv],{type:'text/csv;charset=utf-8'}),`${name}-${todayIso}.csv`);toast(`Exported ${rows.length} rows`);
 }
 window.ADM.exportRows=exportRows;
@@ -370,28 +372,92 @@ function leadForm(){
       await refresh();closeDrawer();toast('Lead added');location.hash='#leads';route()}catch(x){$('#nErr').textContent=errMsg(x);$('#nErr').hidden=false}});
 }
 
-/* ---------- auth + boot ---------- */
+/* ---------- sign-in, password reset, inactivity sign-out ---------- */
+const IDLE_MIN=45, FORMS={loginForm:'Admin sign in',forgotForm:'Reset your password',resetForm:'Set a new password',loginOffline:'Admin'};
+let lastActive=Date.now(), idleTimer=null, entered=false, fails=0, lockUntil=0;
+function showLogin(form, note){
+  Object.keys(FORMS).forEach(id=>$('#'+id).hidden=id!==form);
+  $('#lTitle').textContent=FORMS[form]; const n=$('#lNote'); n.hidden=!note; n.textContent=note||'';
+  $('#login').hidden=false; $('#app').hidden=true; document.title=FORMS[form]+' · macro by maryam';
+  const f=$('#'+form).querySelector('input'); if(f) setTimeout(()=>f.focus(),30);
+}
 async function enter(){
-  $('#login').hidden=true;$('#app').hidden=false;
-  $('#modeBadge').textContent=MBM.live?'Live':'Preview';$('#modeBadge').className='pill '+(MBM.live?'ok':'warn');
-  $('#demoBar').hidden=MBM.live;
+  entered=true; $('#login').hidden=true; $('#app').hidden=false; document.title='Admin · macro by maryam';
+  $('#modeBadge').textContent=MBM.live?'Live':'Review copy'; $('#modeBadge').className='pill '+(MBM.live?'ok':'warn');
+  $('#demoBar').hidden=!MBM.demo;
   try{await Promise.all([refresh(), window.CMS?CMS.init():null])}catch(x){toast(errMsg(x),1)}
+  lastActive=Date.now(); clearInterval(idleTimer); idleTimer=setInterval(checkIdle,30000);
+  if(!location.hash||/=/.test(location.hash)) history.replaceState(null,'',location.pathname+'#overview');
   route();
 }
-window.addEventListener('hashchange',()=>{if(!$('#app').hidden)route()});
-$('#signOut').onclick=async()=>{await A.signOut();location.hash='';location.reload()};
-$('#resetDemo').onclick=async()=>{A.resetDemo();await refresh();if(window.CMS)await CMS.init(true);route();toast('Preview data reset')};
+async function leave(note){
+  entered=false; clearInterval(idleTimer); closeDrawer(); await A.signOut();
+  $('#l-pass').value=''; showLogin('loginForm', note);
+}
+function checkIdle(){ if(entered&&Date.now()-lastActive>IDLE_MIN*60000) leave(`Signed out after ${IDLE_MIN} minutes without activity. Unsaved edits are kept until you close this tab.`); }
+['pointerdown','keydown','wheel','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{lastActive=Date.now()},{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkIdle()});
+A.onAuthChange((ev)=>{
+  if(ev==='PASSWORD_RECOVERY') showLogin('resetForm');
+  if(ev==='SIGNED_OUT'&&entered) leave('Your session has ended. Sign in again to continue.');
+});
+window.addEventListener('hashchange',()=>{if(entered)route()});
+$('#signOut').onclick=()=>leave('You are signed out.');
+$('#resetDemo').onclick=async()=>{A.resetDemo();await refresh();if(window.CMS)await CMS.init(true);route();toast('Example data reset')};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-pw]'); if(t){const i=$('#'+t.dataset.pw),show=i.type==='password';i.type=show?'text':'password';t.textContent=show?'Hide':'Show';t.setAttribute('aria-label',show?'Hide password':'Show password');return}
+  if(e.target.closest('[data-back]')) showLogin('loginForm');
+});
+$('#toForgot').onclick=()=>{$('#f-email').value=$('#l-email').value;showLogin('forgotForm')};
+const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+function fail(el,msg){el.textContent=msg;el.hidden=false}
+
 $('#loginForm').addEventListener('submit',async e=>{
-  e.preventDefault();const er=$('#lErr');er.hidden=true;const btn=e.target.querySelector('button');btn.disabled=true;
-  try{await A.signIn(e.target.email.value.trim(),e.target.password.value);
-    if(!(await A.isAdmin())){await A.signOut();throw new Error('not_admin')}
-    enter();
-  }catch(x){er.textContent=x.message==='not_admin'?'This account is signed in but is not an admin. Add it to the admins table in Supabase (see the setup guide).':
-    /invalid/i.test(x.message||'')?'Email or password is incorrect.':'Could not sign in. Check your connection and try again.';er.hidden=false}
+  e.preventDefault(); const er=$('#lErr'), btn=e.target.querySelector('button[type=submit]'); er.hidden=true;
+  const email=$('#l-email').value.trim(), pw=$('#l-pass').value;
+  if(Date.now()<lockUntil) return fail(er,`Too many attempts. Try again in ${Math.ceil((lockUntil-Date.now())/1000)} seconds.`);
+  if(!emailOk(email)) return fail(er,'Enter the admin email address.');
+  if(!pw) return fail(er,'Enter the password.');
+  btn.disabled=true; btn.textContent='Signing in…';
+  try{
+    await A.signIn(email,pw);
+    if(!(await A.isAdmin())){await A.signOut();throw Object.assign(new Error('not_admin'),{code:'not_admin'})}
+    fails=0; $('#l-pass').value=''; enter();
+  }catch(x){
+    if(x.code==='invalid_login'||x.code==='not_admin'){fails++; if(fails>=5) lockUntil=Date.now()+Math.min(15*60000,30000*2**(fails-5));}
+    fail(er,{invalid_login:'Email or password is incorrect.',not_admin:'This account does not have admin access.',rate_limited:'Too many sign-in attempts. Wait a few minutes, then try again.',
+      not_confirmed:'This account is not confirmed yet. Confirm it in Supabase → Authentication → Users.'}[x.code]||'Could not sign in. Check your connection and try again.');
+  }finally{btn.disabled=false;btn.textContent='Sign in'}
+});
+$('#forgotForm').addEventListener('submit',async e=>{
+  e.preventDefault(); const er=$('#fErr'), btn=e.target.querySelector('button[type=submit]'), email=$('#f-email').value.trim(); er.hidden=true;
+  if(!emailOk(email)) return fail(er,'Enter the admin email address.');
+  btn.disabled=true;
+  try{ await A.resetPassword(email); showLogin('loginForm','If this email belongs to an admin account, a link to set a new password is on its way. It works once, for one hour.'); }
+  catch(x){ fail(er, x.code==='not_connected'?'Password reset works on the live admin only.':x.code==='rate_limited'?'A reset email was sent recently. Wait a minute, then try again.':'Could not send the email. Check your connection and try again.'); }
   finally{btn.disabled=false}
 });
+$('#resetForm').addEventListener('submit',async e=>{
+  e.preventDefault(); const er=$('#rErr'), btn=e.target.querySelector('button[type=submit]'), p1=$('#r-pass').value, p2=$('#r-pass2').value; er.hidden=true;
+  if(p1.length<10||!/[A-Za-z]/.test(p1)||!/\d/.test(p1)) return fail(er,'Use at least 10 characters, with letters and numbers.');
+  if(p1!==p2) return fail(er,'The two passwords are different.');
+  btn.disabled=true;
+  try{
+    await A.updatePassword(p1); $('#r-pass').value=$('#r-pass2').value='';
+    if(await A.isAdmin()){ await enter(); toast('Password updated'); }
+    else { await A.signOut(); showLogin('loginForm','Password updated. This account does not have admin access.'); }
+  }catch(x){ fail(er, x.code==='weak_password'?'That password is too weak. Make it longer.':x.code==='same_password'?'Choose a password different from the old one.':'The link has expired. Request a new one from “Forgot your password?”.'); }
+  finally{btn.disabled=false}
+});
+
 (async()=>{
-  if(!MBM.live){$('#loginLive').hidden=true;$('#loginDemo').hidden=false;$('#enterDemo').onclick=enter;return}
-  try{const s=await A.session(); if(s&&await A.isAdmin()) enter();}catch(_){}
+  if(MBM.mode==='offline') return showLogin('loginOffline');
+  $('#demoHint').hidden=!MBM.demo;
+  const h=A.authHash;
+  if(h&&h.error_code){ history.replaceState(null,'',location.pathname); return showLogin('forgotForm','That reset link has expired or was already used. Request a new one below.'); }
+  if(h&&h.type==='recovery') return showLogin('resetForm');
+  $('#lNote').hidden=false; $('#lNote').textContent='Checking your session…';
+  try{ const s=await A.session(); if(s&&await A.isAdmin()) return enter(); }catch(_){}
+  showLogin('loginForm');
 })();
 })();

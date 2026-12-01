@@ -1,10 +1,19 @@
 /* macro by maryam · data layer
-   Live mode: Supabase (fill assets/config.js). Preview mode: in-browser sample data, used when config is empty,
-   so the calendar, booking form and admin CMS can be reviewed before launch. */
+   live:    Supabase is configured (assets/config.js). Real bookings, leads, admin login and CMS.
+   demo:    config.js sets demo:true (the review copy only). Example data kept in this browser; admin login "demo".
+   offline: neither. The public site shows no booking dates and the admin cannot be entered. */
 (function(){
 const cfg = window.MBM_CONFIG || {};
-const LIVE = !!(cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase && window.supabase.createClient);
-const sb = LIVE ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey) : null;
+// read before the Supabase client consumes the URL: a password-reset link lands on admin.html#...type=recovery
+const AUTH_HASH = /(^|[#&])(type=recovery|error_code=)/.test(location.hash) ? new URLSearchParams(location.hash.slice(1)) : null;
+// a service_role / secret key would give every visitor full database access: never use it in the browser
+const isSecretKey = k => /^sb_secret_/.test(k||'') || (() => { try { return JSON.parse(atob(String(k).split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role === 'service_role'; } catch(e) { return false; } })();
+if (cfg.supabaseAnonKey && isSecretKey(cfg.supabaseAnonKey)) console.error('config.js holds the Supabase service_role key. Replace it with the anon public key.');
+const LIVE = !!(cfg.supabaseUrl && cfg.supabaseAnonKey && !isSecretKey(cfg.supabaseAnonKey) && window.supabase && window.supabase.createClient);
+const DEMO = !LIVE && cfg.demo === true;
+const MODE = LIVE ? 'live' : DEMO ? 'demo' : 'offline';
+const sb = LIVE ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true}}) : null;
+const offline = () => { const e = new Error('not_connected'); e.code = 'not_connected'; return e; };
 
 const pad = n => String(n).padStart(2,'0');
 const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -77,6 +86,7 @@ function demoSeed(){
 }
 let demo = null;
 function loadDemo(){
+  if (!DEMO) throw offline();
   if (demo) return demo;
   demo = store.get(DEMO_KEY);
   if (!demo || !demo.trips) demo = demoSeed();
@@ -89,9 +99,10 @@ const delay = (v) => new Promise(r => setTimeout(() => r(v), 150));
 
 /* ---------------- public API (website) ---------------- */
 const api = {
-  live: LIVE, iso, attribution, track,
+  live: LIVE, demo: DEMO, mode: MODE, iso, attribution, track,
   async trips(from, to){
     if (LIVE) return unwrap(await sb.rpc('public_trips', {from_date: from, to_date: to}));
+    if (!DEMO) return [];
     const d = loadDemo();
     return delay(d.trips.filter(t => t.published && t.trip_date>=from && t.trip_date<=to)
       .sort((a,b)=>(a.trip_date+a.start_time).localeCompare(b.trip_date+b.start_time))
@@ -103,6 +114,7 @@ const api = {
     const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5) || 'jpg';
     const path = tripId + '/' + uid() + '.' + ext;
     if (LIVE){ unwrap(await sb.storage.from('receipts').upload(path, file, {contentType: file.type || undefined, upsert:false})); return path; }
+    if (!DEMO) throw offline();
     const d = loadDemo();
     d.receipts[path] = file.size < 1.5*1024*1024
       ? await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.onerror = () => r(URL.createObjectURL(file)); fr.readAsDataURL(file); })
@@ -113,6 +125,7 @@ const api = {
     p = Object.assign({attribution: attribution()}, p);
     let res;
     if (LIVE){ const {data, error} = await sb.rpc('create_booking', {p}); if (error) throw err((error.message||'').match(/[a-z_]+/)?.[0] || 'request_failed'); res = data; }
+    else if (!DEMO) throw offline();
     else {
       const d = loadDemo(), t = d.trips.find(x => x.id===p.trip_id && x.published);
       if (!t) throw err('trip_not_found');
@@ -130,6 +143,7 @@ const api = {
   async submitLead(p){
     p = Object.assign({attribution: attribution(), page: location.pathname}, p);
     if (LIVE){ const {error} = await sb.rpc('submit_lead', {p}); if (error) throw err((error.message||'').match(/[a-z_]+/)?.[0] || 'request_failed'); }
+    else if (!DEMO) throw offline();
     else {
       if (p.company) return {ok:true};
       const d = loadDemo(), now = new Date().toISOString();
@@ -143,11 +157,33 @@ const api = {
 
   /* ---------------- admin API ---------------- */
   admin: {
-    async session(){ if (!LIVE) return {demo:true}; const {data} = await sb.auth.getSession(); return data.session; },
+    /* sign-in. Demo copy: password "demo"; the session lasts until the tab is closed. */
+    authHash: AUTH_HASH ? Object.fromEntries(AUTH_HASH) : null,
+    async session(){
+      if (LIVE){ const {data} = await sb.auth.getSession(); return data.session; }
+      try { return DEMO && sessionStorage.getItem('mbm-demo-auth') === '1' ? {demo:true} : null; } catch(e){ return null; }
+    },
     async token(){ if (!LIVE) return null; const {data} = await sb.auth.getSession(); return data.session && data.session.access_token; },
-    async signIn(email, password){ if (!LIVE) return {demo:true}; return unwrap(await sb.auth.signInWithPassword({email, password})).session; },
-    async signOut(){ if (LIVE) await sb.auth.signOut(); },
-    async isAdmin(){ if (!LIVE) return true; return unwrap(await sb.rpc('is_admin')); },
+    async signIn(email, password){
+      if (LIVE){ const {data, error} = await sb.auth.signInWithPassword({email, password}); if (error) throw err(error.status === 429 ? 'rate_limited' : /invalid/i.test(error.message) ? 'invalid_login' : /confirm/i.test(error.message) ? 'not_confirmed' : 'request_failed', error.message); return data.session; }
+      if (!DEMO) throw offline();
+      await delay(); if (password !== 'demo') throw err('invalid_login');
+      try { sessionStorage.setItem('mbm-demo-auth', '1'); } catch(e){}
+      return {demo:true};
+    },
+    async signOut(){ if (LIVE){ try { await sb.auth.signOut(); } catch(e){} } try { sessionStorage.removeItem('mbm-demo-auth'); } catch(e){} },
+    async isAdmin(){ if (LIVE) return unwrap(await sb.rpc('is_admin')) === true; return DEMO; },
+    async resetPassword(email){
+      if (!LIVE) throw offline();
+      const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname});
+      if (error) throw err(error.status === 429 ? 'rate_limited' : 'request_failed', error.message);
+    },
+    async updatePassword(password){
+      if (!LIVE) throw offline();
+      const {error} = await sb.auth.updateUser({password});
+      if (error) throw err(/weak|short|least/i.test(error.message) ? 'weak_password' : /same|different/i.test(error.message) ? 'same_password' : 'request_failed', error.message);
+    },
+    onAuthChange(cb){ if (LIVE) sb.auth.onAuthStateChange((ev, session) => cb(ev, session)); },
     async trips(){
       if (LIVE) return unwrap(await sb.from('trips').select('*').order('trip_date').order('start_time'));
       return delay(loadDemo().trips.slice().sort((a,b)=>(a.trip_date+a.start_time).localeCompare(b.trip_date+b.start_time)));
@@ -271,12 +307,12 @@ const api = {
     async preview(path, overrides){
       if (!LIVE) throw err('preview_needs_server');
       const tok = await api.admin.token();
-      const dir = path.startsWith('/ar/') ? '/ar/' : '/';
       const r = await fetch(new URL('/api/preview', location.origin), {method:'POST', headers:{Authorization:'Bearer '+tok, 'Content-Type':'application/json'},
-        body: JSON.stringify({path, overrides: overrides || {}, base: location.origin + dir})});
+        body: JSON.stringify({path, overrides: overrides || {}})});
       if ([404,405,501,503].includes(r.status)) throw err('preview_needs_server');
+      if (r.status === 401) throw err('not_admin');
       if (!r.ok) throw err('preview_failed');
-      return r.text();
+      return r.json();   // {url: a short-lived link to the rendered page, type}
     },
     /* resized JPEGs → Supabase Storage 'media' bucket, served by the site at /media/... */
     async uploadImage(blob, path){

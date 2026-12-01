@@ -1,6 +1,6 @@
 # macro by maryam: go-live guide
 
-Until the site is connected to Supabase (database, file storage, admin login), the booking page and the admin run in **preview mode**: example trips, bookings and leads, and nothing is saved for real. Follow these steps once.
+Until the site is connected to Supabase (database, file storage, admin login), the booking page shows no dates (visitors are asked to contact Maryam) and the admin sign-in page says it is not connected. Nobody can enter the admin. Follow these steps once.
 
 ## 1. Create the Supabase project (10 minutes)
 
@@ -10,9 +10,10 @@ Until the site is connected to Supabase (database, file storage, admin login), t
 
 ## 2. Create Maryam's admin login
 
-1. **Authentication → Users → Add user → Create new user**. Enter her email and a strong password, tick **Auto confirm user**.
-2. **Authentication → Sign In / Providers**: turn **off** "Allow new users to sign up".
-3. SQL Editor (with her real email):
+1. **Authentication → Users → Add user → Create new user**. Enter her email and a strong password (at least 12 characters, not used anywhere else), tick **Auto confirm user**.
+2. **Authentication → Sign In / Providers**: turn **off** "Allow new users to sign up". Under **Email**, turn on **Prevent use of leaked passwords** if your plan offers it.
+3. **Authentication → URL Configuration**: set **Site URL** to `https://YOUR-DOMAIN` and add `https://YOUR-DOMAIN/admin.html` to **Redirect URLs**. The "Forgot your password?" email links there.
+4. SQL Editor (with her real email):
 
 ```sql
 insert into public.admins (user_id)
@@ -25,17 +26,9 @@ Add a second admin the same way.
 
 **Project Settings → API**: copy the **Project URL** and the **anon public** key.
 
-1. In Replit, **Tools → Secrets**: add `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
-2. In `public/assets/config.js`, paste the same two values:
+In Replit, **Tools → Secrets**: add `SUPABASE_URL` and `SUPABASE_ANON_KEY`. That is all: the server passes the same two public values to the browser, so `public/assets/config.js` can stay empty. (Only for static hosting without `server.py`, paste them into `config.js` instead.)
 
-```js
-window.MBM_CONFIG = {
-  supabaseUrl: "https://xxxx.supabase.co",
-  supabaseAnonKey: "eyJ..."
-};
-```
-
-The anon key is designed to be public. Never paste the `service_role` key into the project.
+The anon key is designed to be public. Never use the `service_role` / secret key: the server refuses to start in live mode if it finds one.
 
 ## 4. Deploy on Replit
 
@@ -46,7 +39,7 @@ The anon key is designed to be public. Never paste the `service_role` key into t
 
 ## 5. Test once
 
-1. `/admin.html` → sign in.
+1. `/admin` → sign in. Try **Forgot your password?** once to check the reset email arrives.
 2. **Calendar & trips**: open the hidden Macro Walk template, **Duplicate to this date** with a future date, open the copy, tick **Visible**, save.
 3. Book it on `/book.html` with a test receipt. Send a test message from `/contact.html`.
 4. Admin **Leads**: both appear, with their source. **Bookings**: open the booking, check the receipt, then cancel it.
@@ -74,6 +67,15 @@ The anon key is designed to be public. Never paste the `service_role` key into t
 - **Tracking**: GA4, Search Console, Bing, Google Tag Manager, Meta Pixel, custom code.
 
 **Publish & history**: see what is waiting, publish everything with a note, go back to any earlier version, download or load a full content backup, export all texts to Excel for translation or proofreading.
+
+## Security
+
+- **Sign-in**: only accounts in the `admins` table can enter; other Supabase accounts are refused, and every admin action is checked again by the database (row-level security), not only by the page. After 5 wrong passwords the form pauses, and Supabase rate-limits sign-in attempts. The admin signs out after 45 minutes without activity.
+- **What visitors can do**: submit the contact form and bookings (validated by the database, with size and rate limits), and upload a receipt only into the folder of a bookable trip. They cannot read bookings, leads, receipts or drafts.
+- **The admin page** runs with a strict Content-Security-Policy, cannot be framed by other sites, and is excluded from search engines. Page previews open in a sandbox with no access to the sign-in.
+- **Exports** neutralise spreadsheet formulas typed into forms by visitors.
+- **Custom code** (Tracking → Custom code) runs on every public page. Paste snippets only from providers you trust.
+- **Recommended**: turn on two-factor authentication on the Supabase and Replit accounts themselves, keep the GitHub repository private, and review **Authentication → Users** from time to time.
 
 ## Good to know
 

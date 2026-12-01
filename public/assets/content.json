@@ -10,7 +10,10 @@
   "socials": [],
   "location_en": "United Arab Emirates",
   "location_ar": "دولة الإمارات العربية المتحدة",
-  "copyright": "Maryam Aalali"
+  "copyright": "Maryam Aalali",
+  "credit_name_en": "Abdallah Battah",
+  "credit_name_ar": "عبدالله بطاح",
+  "credit_url": "https://abdallahbattah.com"
  },
  "text": {
   "common.no": {
@@ -680,6 +683,10 @@
   "book.book_another_trip": {
    "en": "Book another trip",
    "ar": "احجز رحلة أخرى"
+  },
+  "footer.powered_by": {
+   "en": "Powered by",
+   "ar": "تطوير"
   }
  },
  "nav": {

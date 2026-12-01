@@ -296,3 +296,12 @@ pre.code{background:var(--charcoal);padding:1rem;font:400 .75rem/1.55 var(--f-mo
 @media (max-width:700px){.a-top-in{gap:.5rem}.a-top #modeBadge{display:none}}
 #cmsView{display:grid;gap:1.6rem}
 .cms-body .g2>div:not(.field),.cms-body .g3>div:not(.field){display:grid;gap:1rem;align-content:start}
+/* sign-in */
+.a-login .note{padding:.75rem .9rem;background:rgba(169,182,154,.1);border:1px solid rgba(169,182,154,.35);font-size:.875rem;color:var(--ivory)}
+.a-login .tlink.small{justify-self:start}
+.a-login form[hidden],.a-login [hidden]{display:none !important}
+.pw{display:flex}
+.pw input{flex:1;min-width:0}
+.pw-t{flex:0 0 auto;padding:0 .9rem;border:1px solid var(--line);border-inline-start:0;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.pw-t:hover{color:var(--ivory)}
+.a-login button.tlink{padding:0 0 .2rem}

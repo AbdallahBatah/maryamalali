@@ -341,7 +341,7 @@ function renderView(v, keepScroll){
   $('#cmsView').innerHTML = `<div class="a-head"><div><h1>${V.title}</h1><p>${esc(V.desc)}</p></div>
       <div class="a-actions"><button type="button" class="btn" data-act="preview">Preview</button></div></div>
     <div class="cms-body aform">${V.render(s.W)}</div>
-    <div class="savebar" id="saveBar"${s.dirty.size?'':' hidden'}><span>Unsaved changes</span><button type="button" class="btn" data-act="discard">Discard</button><button type="button" class="btn solid" data-act="save">Save draft</button></div>`;
+    <div class="savebar" id="saveBar"${s.dirty.size?'':' hidden'}><span>Unsaved changes</span><button type="button" class="btn" data-act="discard">Discard</button><button type="button" class="btn" data-act="save">Save draft</button><button type="button" class="btn solid" data-act="savepub">Save &amp; publish</button></div>`;
   $$('#cmsView [data-auto]').forEach(autosize); $$('#cmsView [data-cnt]').forEach(updCnt);
   if (keepScroll) window.scrollTo(0, y);
 }
@@ -350,17 +350,23 @@ function updCnt(el){
   const v = String(getP(cache[active].W, el.dataset.cnt) || ''), n = v.length, min = +el.dataset.min, max = +el.dataset.max;
   el.textContent = n + '/' + max; el.className = 'cnt ' + (!n ? 'bad' : n > max ? 'warn' : n < min ? 'warn' : 'ok');
 }
-async function save(){
+async function save(andPublish){
   const s = cache[active]; if (!s || !s.dirty.size) return;
-  const btn = $('#saveBar [data-act=save]'); btn.disabled = true; btn.textContent = 'Saving…';
+  const btn = $(`#saveBar [data-act=${andPublish ? 'savepub' : 'save'}]`), label = btn.innerHTML;
+  $$('#saveBar button').forEach(b => b.disabled = true); btn.textContent = andPublish ? 'Publishing…' : 'Saving…';
   try {
     for (const k of s.dirty){ await C.save(k, s.W[k]); }
     rows = await C.rows();
     Object.keys(cache).forEach(v => { if (v !== active && !cache[v].dirty.size) delete cache[v]; });
-    s.dirty.clear(); $('#saveBar').hidden = true; updatePending();
-    toast('Saved as a draft. Publish to put it on the website.');
-  } catch(x){ toast('Could not save. Check your connection and try again.', 1); }
-  finally { btn.disabled = false; btn.textContent = 'Save draft'; }
+    s.dirty.clear(); $('#saveBar').hidden = true;
+    if (andPublish){
+      const r = await C.publish('Quick publish · ' + VIEWS[active].title);
+      rows = await C.rows(); Object.keys(cache).forEach(v => { if (!cache[v].dirty.size) delete cache[v]; });
+      toast(!MBM.live ? 'Published in this review copy (example data).' : r.revalidate_error ? 'Published. The website shows it within a minute.' : 'Published. The website is updated.');
+    } else toast('Saved as a draft. Publish to put it on the website.');
+    updatePending();
+  } catch(x){ toast(x && x.code === 'not_admin' ? 'Your session has expired. Sign in again.' : 'Could not save. Check your connection and try again. Your edits are still here.', 1); }
+  finally { $$('#saveBar button').forEach(b => b.disabled = false); btn.innerHTML = label; }
 }
 async function preview(path){
   const s = cache[active], over = s ? Object.fromEntries([...VIEWS[active].keys].map(k => [k, s.W[k]])) : {};
@@ -370,13 +376,14 @@ async function preview(path){
   const go = async p => {
     const box = $('#pvBody'); box.innerHTML = '<p class="muted">Rendering…</p>';
     try {
-      const html = await C.preview(p, over);
-      if (/\.(txt|xml)$/.test(p)){ box.innerHTML = `<pre class="code">${esc(html)}</pre>`; return; }
-      const f = document.createElement('iframe'); f.className = 'pv-frame'; f.setAttribute('sandbox', 'allow-scripts'); f.title = 'Page preview'; f.srcdoc = html; box.innerHTML = ''; box.appendChild(f);
+      const res = await C.preview(p, over);
+      if (res.type !== 'text/html'){ const t = await (await fetch(res.url, {cache:'no-store'})).text(); box.innerHTML = `<pre class="code">${esc(t)}</pre>`; return; }
+      const f = document.createElement('iframe'); f.className = 'pv-frame'; f.setAttribute('sandbox', 'allow-scripts allow-popups'); f.title = 'Page preview'; f.src = res.url; box.innerHTML = ''; box.appendChild(f);
     } catch(x){
       box.innerHTML = x.code === 'preview_needs_server'
-        ? `<p class="muted">Page previews are rendered by the live server, so they work once the site runs on Replit with Supabase connected. In this preview mode, save your changes and check them after publishing.</p>`
-        : `<p class="err">The preview could not be rendered. ${esc(x.message||'')}</p>`;
+        ? `<p class="muted">Page previews are rendered by the live server, so they work in the live admin on Replit. In this review copy, use Save &amp; publish and open the page.</p>`
+        : x.code === 'not_admin' ? `<p class="err">Your session has expired. Sign in again to preview.</p>`
+        : `<p class="err">The preview could not be rendered. Try again in a moment.</p>`;
     }
   };
   $('#pvPath').onchange = e => go(e.target.value);
@@ -409,7 +416,8 @@ function bindEvents(){
     const b = e.target.closest('[data-act]'); if (!b) return;
     e.preventDefault();
     const s = cache[active], W = s && s.W, a = b.dataset.act;
-    if (a === 'save') return save();
+    if (a === 'save') return save(false);
+    if (a === 'savepub') return save(true);
     if (a === 'discard'){ delete cache[active]; renderView(active); updatePending(); toast('Changes discarded'); return; }
     if (a === 'preview') return preview(VIEWS[active].preview());
     if (a === 'pv') return preview(b.dataset.path);
@@ -462,14 +470,14 @@ async function renderPublish(){
   if ($('#pubGo')) $('#pubGo').onclick = async () => {
     const btn = $('#pubGo'); btn.disabled = true; btn.textContent = 'Publishing…';
     try { const r = await C.publish($('#pubNote').value.trim()); rows = await C.rows(); Object.keys(cache).forEach(v => { if (!cache[v].dirty.size) delete cache[v]; }); updatePending();
-      toast(MBM.live ? (r.revalidate_error ? 'Published. The site will show it within a minute.' : 'Published. The website is updated.') : `Published ${r.changed} section${r.changed===1?'':'s'} (preview mode).`); renderPublish(); }
+      toast(MBM.live ? (r.revalidate_error ? 'Published. The website shows it within a minute.' : 'Published. The website is updated.') : `Published ${r.changed} section${r.changed===1?'':'s'} in this review copy.`); renderPublish(); }
     catch(x){ toast('Publishing failed. Your drafts are safe; try again.', 1); btn.disabled = false; btn.textContent = 'Publish to the website'; }
   };
   $$('[data-pdis]').forEach(b => armDelete(b, async () => { await C.discard(b.dataset.pdis); rows = await C.rows(); delete cache[Object.keys(VIEWS).find(v => VIEWS[v].keys.includes(b.dataset.pdis))]; updatePending(); renderPublish(); toast('Draft discarded'); }));
   const ph = $('[data-act="preview-home"]'); if (ph) ph.onclick = () => { active = null; preview('/index.html'); };
   C.status().then(st => {
     const box = $('#srvStatus'); if (!box) return;
-    box.innerHTML = !MBM.live ? `<h3>Preview mode</h3><p class="muted small">Supabase is not connected, so drafts and publishing are stored in this browser only. Follow SETUP.md to go live.</p>`
+    box.innerHTML = !MBM.live ? `<h3>Review copy</h3><p class="muted small">This copy uses example data saved in this browser, so publishing here does not change the real website. The live admin publishes straight to the website.</p>`
       : st ? `<h3>Live server <span class="pill ${st.error?'warn':'ok'}">${st.error?'Using last good content':'Connected'}</span></h3><p class="muted small">Content version ${esc(st.version)} · checked ${st.checked_seconds_ago}s ago · sitemap date ${esc(st.lastmod)}${st.error?` · ${esc(st.error)}`:''}</p>`
       : `<h3>Static hosting</h3><p class="muted small">This admin is not running on the live server, so published changes appear after the next site build (python3 src/build.py --live).</p>`;
   });
